@@ -1,0 +1,19 @@
+---
+import CuetShell from '../components/CuetShell.astro';
+import siteData from '../data/site.json';
+
+const { whatsappChannel } = siteData.communityLinks;
+const telegram = siteData.socialLinks.find(s => s.platform === 'Telegram');
+---
+<CuetShell title="CUET UG" lead="Coming soon on SSF PU Academic Hub">
+  <article class="cuet-card">
+    <span class="cuet-tag">Coming soon</span>
+    <h2>CUET UG resources</h2>
+    <p>We are preparing undergraduate syllabus links, paper guides, and university eligibility lists for SSF PU Academic Hub. Follow our channels below to get notified as soon as this section launches.</p>
+    <div class="cuet-actions">
+      <a href="/cuet-pg">Explore CUET PG 2027 →</a>
+      <a href={whatsappChannel.url} target="_blank" rel="noopener noreferrer">Follow WhatsApp Channel ↗</a>
+      {telegram && <a href={telegram.url} target="_blank" rel="noopener noreferrer">Join Telegram ({telegram.handle}) ↗</a>}
+    </div>
+  </article>
+</CuetShell>

@@ -1,0 +1,191 @@
+---
+import CuetShell from '../../components/CuetShell.astro';
+import { featuredUniversities } from '../../data/featured-universities';
+import { courseDetails } from '../../data/university-course-details';
+import subjects from '../../data/cuet-pg-subjects.json';
+
+const validCodes = new Set(Object.values(subjects).flatMap(group => Object.values(group)));
+const detailFor = (short: string, course: string) => courseDetails[short]?.[course];
+const totalCourses = featuredUniversities.reduce((sum, u) => sum + u.courses.length, 0);
+---
+<CuetShell title="Featured universities" lead={`Explore ${featuredUniversities.length} major universities and ${totalCourses}+ CUET PG programmes indexed here. Many more participating universities accept CUET PG scores — always check the official NTA portal for the full list.`}>
+  <aside class="uni-2027-note" role="note">
+    <strong>CUET (PG) 2027 paper-code update:</strong> Programme mappings below come from 2026–27 prospectuses. For 2027 admissions, NTA introduced <strong>COQP23</strong> for 3-year LL.B. and merged <strong>HUQP01</strong> into <strong>HUQP09</strong>—confirm final 2027 codes on each university portal. <a href="/cuet/registration-2027">2027 Guide →</a>
+  </aside>
+  <label class="cuet-search-label">Search universities, courses or paper codes
+    <input id="university-search" type="search" placeholder="Pondicherry, TISS, Biotechnology, economics or COQP13" />
+  </label>
+  <div class="uni-quick-filters" role="group" aria-label="Filter by popular paper code">
+    {['', 'COQP11', 'COQP12', 'COQP10', 'HUQP09', 'LAQP01', 'SCQP09', 'SCQP17', 'COQP13'].map(code => (
+      <button type="button" class="uni-chip" data-filter-code={code} aria-pressed={code === '' ? 'true' : 'false'}>
+        {code || 'All'}
+      </button>
+    ))}
+  </div>
+  <p id="university-count" aria-live="polite"></p>
+  <div class="university-list">
+    {featuredUniversities.map(u => <article id={u.short.toLowerCase()} class="cuet-card university-card" data-uni-search={[u.name, u.short, u.city].join(' ')} data-search={[u.name, u.short, u.city, ...u.courses, ...u.courses.map(c => detailFor(u.short, c)?.paper || '')].join(' ')}>
+      <span class="cuet-tag">{u.short} · 2026–27</span><h2>{u.name}</h2><p>{u.city}</p>
+      <details class="university-courses">
+        <summary data-total={u.courses.length}>View all {u.courses.length} PG courses</summary>
+        <div class="course-list">{u.courses.map(course => {
+          const detail = detailFor(u.short, course);
+          const paperCodes = detail?.paper ? detail.paper.split('/').map(p => p.trim()).filter(Boolean) : [];
+          return <details class="course-detail" data-course-search={[course, detail?.paper || ''].join(' ')}>
+            <summary>{course}{detail?.paper && <small> · {detail.paper}</small>}</summary>
+            {paperCodes.length > 0 && (
+              <p>
+                <strong>CUET paper</strong> · {paperCodes.map((p, i) => (
+                  <>
+                    {i > 0 && ' / '}
+                    {validCodes.has(p)
+                      ? <a href={'/cuet/subject/' + p}>{p} (syllabus &amp; reading →)</a>
+                      : p}
+                  </>
+                ))}
+              </p>
+            )}
+            {detail?.duration && <p><strong>Duration</strong> · {detail.duration}</p>}
+            {detail?.eligibility && <p><strong>Eligibility summary</strong> · {detail.eligibility}</p>}
+            {detail?.note && <p>{detail.note}</p>}
+            {(!detail || !detail.eligibility) && <p>Check the official prospectus or admission portal for detailed eligibility criteria and category relaxations.</p>}
+            {detail?.page && <a href={u.source + '#page=' + detail.page} target="_blank" rel="noopener noreferrer">Open prospectus (p. {detail.page}) ↗</a>}
+          </details>;
+        })}</div>
+      </details>
+      <div class="cuet-actions">
+        <a href={u.source} target="_blank" rel="noopener noreferrer">Official prospectus / portal ↗</a>
+      </div>
+    </article>)}
+  </div>
+  <p id="university-empty" hidden>No matching universities or courses. Try another search.</p>
+  <div class="page-end-nav">
+    <a href="/cuet-pg">← CUET PG dashboard</a>
+    <a href="#main-content">↑ Back to top</a>
+  </div>
+</CuetShell>
+<script>
+  import { searchScore } from '../../lib/search-match';
+  const input = document.getElementById('university-search') as HTMLInputElement;
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.university-card'));
+  const initialQuery = new URLSearchParams(location.search).get('q');
+  if (initialQuery) input.value = initialQuery;
+
+  function filter() {
+    const query = input.value.trim();
+    let count = 0;
+    cards.forEach(card => {
+      const cardMatches = searchScore(query, card.dataset.search!) >= 0;
+      card.hidden = !cardMatches;
+      if (!cardMatches) return;
+      count++;
+      const uniMatches = Boolean(query) && searchScore(query, card.dataset.uniSearch!) >= 0;
+      const details = card.querySelector<HTMLDetailsElement>('.university-courses');
+      const summary = details?.querySelector<HTMLElement>(':scope > summary');
+      const courseItems = Array.from(card.querySelectorAll<HTMLDetailsElement>('.course-detail'));
+      const total = Number(summary?.dataset.total || courseItems.length);
+
+      if (!query) {
+        courseItems.forEach(item => { item.hidden = false; item.open = false; });
+        if (summary) summary.textContent = `View all ${total} PG courses`;
+        if (details) details.open = false;
+        return;
+      }
+
+      let matchedCourses = 0;
+      courseItems.forEach(item => {
+        const match = searchScore(query, item.dataset.courseSearch!) >= 0;
+        item.hidden = !uniMatches && !match;
+        if (match) matchedCourses++;
+        item.open = false;
+      });
+
+      if (matchedCourses > 0 && !uniMatches) {
+        if (summary) summary.textContent = `Showing ${matchedCourses} of ${total} matching courses`;
+        if (matchedCourses <= 2) {
+          courseItems.forEach(item => { if (!item.hidden) item.open = true; });
+        }
+      } else {
+        courseItems.forEach(item => { item.hidden = false; });
+        if (summary) summary.textContent = `View all ${total} PG courses`;
+      }
+      if (details) details.open = true;
+    });
+    document.getElementById('university-count')!.textContent = count === 1 ? '1 university' : `${count} universities`;
+    document.getElementById('university-empty')!.hidden = count > 0;
+  }
+  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter-code]'));
+  const syncChips = () => {
+    const val = input.value.trim().toUpperCase();
+    chips.forEach(btn => {
+      const code = (btn.dataset.filterCode || '').toUpperCase();
+      btn.setAttribute('aria-pressed', String(code === val));
+    });
+  };
+  chips.forEach(btn => {
+    btn.addEventListener('click', () => {
+      input.value = btn.dataset.filterCode || '';
+      filter();
+      syncChips();
+    });
+  });
+  input.addEventListener('input', () => { filter(); syncChips(); });
+  filter();
+  syncChips();
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.classList.contains('university-card')) {
+    const details = target.querySelector<HTMLDetailsElement>('.university-courses');
+    if (details) details.open = true;
+  }
+</script>
+<style>
+  .uni-2027-note {
+    margin: 0 0 1.2rem;
+    padding: 0.9rem 1.1rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-accent);
+    border-radius: var(--radius-md);
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    line-height: 1.55;
+  }
+  .uni-2027-note strong { color: var(--color-primary-dark); }
+  .uni-2027-note a { font-weight: 600; white-space: nowrap; }
+  .uni-quick-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0.85rem 0 0.75rem;
+  }
+  .uni-chip {
+    min-height: 36px;
+    padding: 0.3rem 0.72rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+  }
+  .uni-chip:hover { border-color: var(--color-accent); color: var(--color-accent); }
+  .uni-chip[aria-pressed="true"] {
+    background: var(--color-primary-dark);
+    border-color: var(--color-primary-dark);
+    color: #ffffff;
+  }
+  .university-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+  .university-card { scroll-margin-top: 84px; }
+  summary { cursor: pointer; font-weight: 700; color: var(--color-primary); }
+  .course-list { display: grid; gap: .45rem; margin: .75rem 0; }
+  .course-detail { border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: .65rem .75rem; background: var(--color-bg); }
+  .course-detail summary { font-size: .94rem; }
+  .course-detail p { font-size: .9rem; margin: .45rem 0; }
+  .page-end-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--color-border); font-size: .9rem; font-weight: 600; }
+  .page-end-nav a { text-decoration: none; }
+  .page-end-nav a:hover { text-decoration: underline; }
+  @media (max-width: 700px) { .university-list { grid-template-columns: 1fr; } }
+</style>

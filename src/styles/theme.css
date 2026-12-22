@@ -1,0 +1,74 @@
+/*
+ * Theme & Design Tokens — SSF CUET Desk
+ * Editorial academic palette harmonized with the SSF emblem (#39b14d green & #2073bb blue).
+ */
+
+@font-face {
+  font-family: "Caprasimo";
+  src: url("/fonts/Caprasimo-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/PlusJakartaSans.ttf") format("truetype");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/Newsreader.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Brand Colors */
+  --color-primary: #145338;
+  --color-primary-dark: #0d3624;
+  --color-primary-soft: #eaf3ee;
+  --color-primary-border: #bfd6c9;
+  --color-accent: #2073bb;
+  --color-accent-soft: #ebf3fa;
+
+  /* Surfaces & Backgrounds */
+  --color-bg: #f8f7f3;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f1f4f0;
+  --color-border: #dfe5df;
+  --color-border-strong: #b8c4bc;
+
+  /* Typography */
+  --color-text: #14261d;
+  --color-text-muted: #53645b;
+  --color-text-inverse: #ffffff;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-ssf: "Caprasimo", "Cooper Black", Georgia, serif;
+
+  /* Spacing & Layout */
+  --container-max: 1080px;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  /* Radii & Shadows */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --shadow-sm: 0 1px 2px rgba(13, 54, 36, 0.05);
+  --shadow-md: 0 6px 20px rgba(13, 54, 36, 0.07);
+
+  /* Touch Target Minimum */
+  --tap-min: 48px;
+}

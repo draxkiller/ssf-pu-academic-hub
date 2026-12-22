@@ -1,0 +1,61 @@
+{
+  "M.A.": {
+    "Economics": "COQP10",
+    "English": "LAQP01",
+    "History (includes AIHC in 2027)": "HUQP09",
+    "Ancient Indian History (2027: use HUQP09)": "HUQP01",
+    "Political Science": "HUQP18",
+    "Sociology": "HUQP22",
+    "Psychology": "HUQP20",
+    "Philosophy": "HUQP16",
+    "Geography": "HUQP08",
+    "Anthropology": "HUQP02",
+    "Social Work": "HUQP21",
+    "Development and Labour Studies": "HUQP06",
+    "Mass Communication / Journalism": "COQP17",
+    "Education": "COQP16"
+  },
+  "Languages": {
+    "Hindi": "LAQP02",
+    "Linguistics": "LAQP04",
+    "Arabic": "LAQP05",
+    "Malayalam": "LAQP23",
+    "Tamil": "LAQP35",
+    "Urdu": "LAQP37"
+  },
+  "M.Sc.": {
+    "Chemistry": "SCQP08",
+    "Physics": "SCQP24",
+    "Mathematics": "SCQP19",
+    "Statistics": "SCQP27",
+    "Computer Science": "SCQP09",
+    "Biochemistry": "SCQP05",
+    "Bio-Informatics": "SCQP06",
+    "Microbiology": "SCQP03",
+    "Life Sciences / Biotechnology": "SCQP17",
+    "Botany": "SCQP07",
+    "Zoology": "SCQP28",
+    "Environmental Sciences": "SCQP11",
+    "Food Science and Nutrition": "SCQP12",
+    "Geology": "SCQP14",
+    "Criminology": "SCQP10",
+    "Forensic Science": "SCQP13",
+    "Pharmacy": "SCQP23"
+  },
+  "Professional": {
+    "General Paper (Interdisciplinary)": "COQP11",
+    "L.L.B. (New in 2027)": "COQP23",
+    "M.B.A.": "COQP12",
+    "M.C.A.": "SCQP09",
+    "M.Com.": "COQP08",
+    "B.Ed.": "COQP03",
+    "M.Ed.": "COQP15",
+    "LL.M.": "COQP14",
+    "Master of Public Health": "COQP19",
+    "M.Lib.I.Sc.": "COQP13",
+    "M.P.Ed.": "COQP18",
+    "Master of Physiotherapy": "SCQP21",
+    "Yoga": "COQP21",
+    "Hospital Management": "COQP22"
+  }
+}

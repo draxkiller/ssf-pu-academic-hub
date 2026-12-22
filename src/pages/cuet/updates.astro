@@ -1,0 +1,39 @@
+---
+import CuetShell from '../../components/CuetShell.astro';
+import documents from '../../data/nta-pg-documents.json';
+import updates from '../../data/updates.json';
+
+type DocKey = keyof typeof documents;
+---
+<CuetShell title="Exam updates" lead="Official CUET PG notices and bulletins for the latest examination cycle.">
+  <div class="notice-board">
+    {updates.map(item => {
+      const href = documents[item.documentKey as DocKey];
+      return (
+        <article class="notice-row">
+          <div class="notice-row__meta">{item.date}</div>
+          <div class="notice-row__body">
+            <h2>{item.title}</h2>
+            <p>{item.summary}</p>
+            {href && (
+              <a class="notice-row__link" href={href} target="_blank" rel="noopener noreferrer">
+                {item.linkLabel} ↗
+              </a>
+            )}
+          </div>
+        </article>
+      );
+    })}
+    <article class="notice-row">
+      <div class="notice-row__meta">Official Archive</div>
+      <div class="notice-row__body">
+        <h2>NTA Downloads Portal</h2>
+        <p>Browse official NTA question papers, public notices, and examination archives directly.</p>
+        <a class="notice-row__link" href="https://examination.nta.gov.in/downloads/" target="_blank" rel="noopener noreferrer">
+          Open NTA Downloads ↗
+        </a>
+      </div>
+    </article>
+  </div>
+  <p class="cuet-muted" style="margin-top: 1.5rem;">Source: National Testing Agency, Government of India.</p>
+</CuetShell>

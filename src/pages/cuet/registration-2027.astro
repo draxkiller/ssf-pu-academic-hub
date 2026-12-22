@@ -1,0 +1,538 @@
+---
+import CuetShell from '../../components/CuetShell.astro';
+import documents from '../../data/nta-pg-documents.json';
+import siteData from '../../data/site.json';
+
+const { cuetPgHelpdesk, whatsappChannel } = siteData.communityLinks;
+
+const visualSteps = [
+  {
+    step: 'Step 01',
+    title: 'Login & Identity Verification',
+    img: '/guide-2027/step-1-login.jpg',
+    caption: 'Create My NTA Profile at nta.gov.in/exams/cuet-pg and sign in via MeriPehchaan / APAAR SSO. Non-Aadhaar applicants must reach the exam centre 1 hour earlier.'
+  },
+  {
+    step: 'Step 02',
+    title: 'Application Dashboard (9 Sections)',
+    img: '/guide-2027/step-2-dashboard.jpg',
+    caption: 'Track every stage from one screen: Contact, Personal, Other Quota, Exam Centre (up to 4 cities), Test Papers, Qualifications, Additional Details, Live Photo, and Uploads.'
+  },
+  {
+    step: 'Step 03',
+    title: 'Choose Test Papers (Up to 4)',
+    img: '/guide-2027/step-3-papers.jpg',
+    caption: 'Select up to 4 test paper codes and medium. Remember: COQP23 is the new 2027 paper for 3-year LL.B., and HUQP01 is merged into HUQP09.'
+  },
+  {
+    step: 'Step 04',
+    title: 'Live Capture Photo (Mandatory)',
+    img: '/guide-2027/step-4-live-photo.jpg',
+    caption: 'Capture a live photo via webcam or by scanning the on-screen QR code on your phone. Keep ≥80% white/light background, 80% face with ears visible, and no mask.'
+  },
+  {
+    step: 'Step 05',
+    title: 'Upload Photo, Signature & Certificates',
+    img: '/guide-2027/step-5-uploads.jpg',
+    caption: 'Upload passport photo (10–200 KB JPG), signature (10–50 KB JPG), and UDID / disability certificate (50–300 KB PDF, if applicable).'
+  },
+  {
+    step: 'Step 06',
+    title: 'Pay Fee & Save Confirmation Page',
+    img: '/guide-2027/step-6-payment.jpg',
+    caption: 'Complete online payment via UPI (NIL gateway charge), Net Banking, or Card before 11 Jan 2027 (11:50 PM), then download and print the Confirmation Page.'
+  }
+];
+
+const keyDates = [
+  ['Online registration & fee payment', '21 December 2026 – 11 January 2027 (up to 11:50 PM)'],
+  ['Late submission (+₹500 late fee)', '12 – 15 January 2027 (up to 11:50 PM)'],
+  ['Application correction window', '16 – 18 January 2027 (up to 11:50 PM)'],
+  ['Exam city intimation slip', '10 February 2027'],
+  ['e-Admit card download', '23 February 2027'],
+  ['Date of examination (CBT)', '2 March 2027 onwards']
+];
+
+const feeRows = [
+  ['General (UR)', '₹1,400', '₹700'],
+  ['Gen-EWS / OBC-NCL (Central List)', '₹1,200', '₹600'],
+  ['SC / ST / Third Gender', '₹1,100', '₹600'],
+  ['PwD / PwBD', '₹1,000', '₹600'],
+  ['Outside India', '₹7,000', '₹3,500']
+];
+---
+<CuetShell
+  title="CUET (PG) 2027 Registration Guide"
+  lead="Visual step-by-step NTA portal walkthrough, readiness checklist, official dates, category-wise fees, and 2027 paper-code changes."
+>
+  <div class="cuet-actions">
+    <a class="reg-primary-btn" href={documents.portal2027} target="_blank" rel="noopener noreferrer">Apply on NTA Portal ↗</a>
+    <a href={documents.bulletin2027} target="_blank" rel="noopener noreferrer">2027 Information Bulletin PDF ↗</a>
+    <a href={documents.notice2027} target="_blank" rel="noopener noreferrer">21 Dec Public Notice PDF ↗</a>
+    <a href={documents.advisory2027} target="_blank" rel="noopener noreferrer">Document Advisory PDF ↗</a>
+    <button type="button" class="share-button" id="share-guide-btn">Share guide</button>
+  </div>
+
+  <section class="reg-section" aria-labelledby="visual-guide-heading">
+    <h2 id="visual-guide-heading" class="cuet-section-title">Visual step-by-step guide (Official NTA screens)</h2>
+    <p class="reg-intro">Follow the exact 2027 NTA application screens below. Tap any screenshot to view it full-size.</p>
+    <div class="visual-steps">
+      {visualSteps.map(item => (
+        <article class="visual-step-card">
+          <div class="visual-step-card__head">
+            <span class="cuet-tag">{item.step}</span>
+            <h3>{item.title}</h3>
+          </div>
+          <button
+            type="button"
+            class="visual-step-card__thumb"
+            data-zoom-src={item.img}
+            data-zoom-title={`${item.step} — ${item.title}`}
+            aria-label={`Zoom screenshot for ${item.step}: ${item.title}`}
+          >
+            <img src={item.img} alt={`${item.step}: ${item.title} — official NTA CUET PG 2027 screen`} loading="lazy" decoding="async" />
+            <span class="visual-step-card__zoom">Tap to zoom ⤢</span>
+          </button>
+          <p class="visual-step-card__caption">{item.caption}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="reg-section" aria-labelledby="checklist-heading">
+    <div class="reg-section-head">
+      <h2 id="checklist-heading" class="cuet-section-title">Pre-application readiness checklist</h2>
+      <span id="ready-count" class="ready-badge" aria-live="polite">0 / 6 ready</span>
+    </div>
+    <p class="reg-intro">Tick off each item before opening the NTA portal so your form goes through in one sitting.</p>
+    <div class="ready-list" id="ready-list">
+      <label class="ready-item">
+        <input type="checkbox" />
+        <span class="ready-item__text">Aadhaar / MeriPehchaan / APAAR ID ready (name &amp; DOB match 10th certificate)</span>
+      </label>
+      <label class="ready-item">
+        <input type="checkbox" />
+        <span class="ready-item__text">Own or parent/guardian’s active mobile number &amp; email ID for OTPs</span>
+      </label>
+      <label class="ready-item">
+        <input type="checkbox" />
+        <span class="ready-item__text">Scanned passport photo: <strong>10 KB – 200 KB</strong>, JPG/JPEG, white background</span>
+      </label>
+      <label class="ready-item">
+        <input type="checkbox" />
+        <span class="ready-item__text">Scanned signature: <strong>10 KB – 50 KB</strong>, JPG/JPEG on white paper</span>
+      </label>
+      <label class="ready-item">
+        <input type="checkbox" />
+        <span class="ready-item__text">Category / EWS / OBC-NCL (Central List) or UDID / disability PDF (50–300 KB) if applicable</span>
+      </label>
+      <label class="ready-item">
+        <input type="checkbox" />
+        <span class="ready-item__text">Finalised up to <strong>4 test paper codes</strong> (check <code>COQP23</code> for LL.B. &amp; <code>HUQP09</code> for AIHC) and <strong>4 exam cities</strong></span>
+      </label>
+    </div>
+  </section>
+
+  <section class="reg-section">
+    <h2 class="cuet-section-title">Important dates (tentative)</h2>
+    <div class="reg-table-wrap">
+      <table class="reg-table">
+        <thead>
+          <tr>
+            <th>Event</th>
+            <th>Date &amp; time</th>
+          </tr>
+        </thead>
+        <tbody>
+          {keyDates.map(([event, date]) => (
+            <tr>
+              <td><strong>{event}</strong></td>
+              <td>{date}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="cuet-muted">
+      Exam pattern: CBT mode · 90 minutes per paper (120 minutes with compensatory time for eligible PwD/PwBD) · 75 MCQs · 300 marks (+4 correct, −1 incorrect, 0 unattempted). Answer key challenge fee: ₹200 per question.
+    </p>
+  </section>
+
+  <section class="reg-section">
+    <h2 class="cuet-section-title">Application fee structure (2027)</h2>
+    <p class="reg-intro">Candidates can choose up to <strong>4 test papers</strong> and up to <strong>4 exam cities</strong> (from 271 cities: 262 in India and 9 abroad, including Puducherry and all 14 Kerala districts).</p>
+    <div class="reg-table-wrap">
+      <table class="reg-table">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Up to 2 test papers</th>
+            <th>Per additional paper (max 4)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {feeRows.map(([cat, base, extra]) => (
+            <tr>
+              <td><strong>{cat}</strong></td>
+              <td>{base}</td>
+              <td>{extra}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="cuet-muted">
+      Late fee (12–15 January 2027): +₹500 uniformly across categories. Pay via Net Banking, Credit/Debit Card, or UPI (NIL gateway charge on UPI).
+    </p>
+  </section>
+
+  <section class="reg-section">
+    <h2 class="cuet-section-title">What changed in CUET (PG) 2027 paper codes</h2>
+    <div class="cuet-grid">
+      <article class="cuet-card featured">
+        <span class="cuet-tag">New in 2027</span>
+        <h3>COQP23 — L.L.B.</h3>
+        <p>NTA has introduced a dedicated 3-year LL.B. test paper (<strong>COQP23</strong>). <code>COQP11</code> is now listed as the General paper.</p>
+        <div class="cuet-actions">
+          <a href="/cuet/subject/COQP23">Open COQP23 page →</a>
+        </div>
+      </article>
+      <article class="cuet-card">
+        <span class="cuet-tag">Merged in 2027</span>
+        <h3>HUQP01 merged into HUQP09</h3>
+        <p>Ancient Indian History, Culture &amp; Archaeology (<code>HUQP01</code>) and History of Art (<code>HUQP10</code>) are now combined under <strong>HUQP09</strong>.</p>
+        <div class="cuet-actions">
+          <a href="/cuet/subject/HUQP09">Open HUQP09 page →</a>
+        </div>
+      </article>
+      <article class="cuet-card">
+        <span class="cuet-tag">109 total subjects</span>
+        <h3>43 papers discontinued, 41 languages kept</h3>
+        <p>NTA discontinued 43 low-enrollment non-language papers for 2027 while retaining all 41 language papers under NEP 2020.</p>
+        <div class="cuet-actions">
+          <a href={documents.bulletin2027} target="_blank" rel="noopener noreferrer">Check Appendix-II ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="reg-section">
+    <h2 class="cuet-section-title">Official NTA helpline &amp; student helpdesk</h2>
+    <div class="cuet-grid cuet-grid--2">
+      <article class="cuet-card">
+        <span class="cuet-tag">National Testing Agency</span>
+        <h3>NTA CUET (PG) Helpdesk</h3>
+        <p>Phone: <strong>011-40759000 / 011-69227700</strong> (10:00 AM – 5:00 PM on working days)<br />Email: <a href="mailto:cuet-pg@nta.ac.in">cuet-pg@nta.ac.in</a></p>
+      </article>
+      <article class="cuet-card">
+        <span class="cuet-tag">Student Support</span>
+        <h3><span class="ssf-wordmark">SSF</span> Pondicherry University Desk</h3>
+        <p>Need help choosing paper codes or checking university eligibility before submitting your form? Ask student volunteers directly.</p>
+        <div class="cuet-actions">
+          <a href={cuetPgHelpdesk.url} target="_blank" rel="noopener noreferrer">Join PG Helpdesk Group ↗</a>
+          <a href={whatsappChannel.url} target="_blank" rel="noopener noreferrer">WhatsApp Channel ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <p class="cuet-muted">Source: National Testing Agency — Information Bulletin &amp; Public Notice for CUET (PG) 2027 (21 December 2026). Always confirm university-specific eligibility on the participating university’s admission portal.</p>
+
+  <dialog id="guide-lightbox" class="guide-lightbox" aria-label="Zoomed NTA screenshot">
+    <div class="guide-lightbox__bar">
+      <strong id="guide-lightbox-title"></strong>
+      <button type="button" id="guide-lightbox-close" aria-label="Close preview">Close ✕</button>
+    </div>
+    <div class="guide-lightbox__body">
+      <img id="guide-lightbox-img" src="" alt="" />
+    </div>
+  </dialog>
+</CuetShell>
+
+<script>
+  const STORAGE_KEY = 'ssf_pu_cuet2027_ready_v1';
+  const readyList = document.getElementById('ready-list');
+  const readyCount = document.getElementById('ready-count');
+  if (readyList && readyCount) {
+    const boxes = Array.from(readyList.querySelectorAll<HTMLInputElement>('input[type="checkbox"]'));
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      if (Array.isArray(saved)) {
+        boxes.forEach((b, i) => { b.checked = Boolean(saved[i]); });
+      }
+    } catch {}
+    const updateReady = () => {
+      const done = boxes.filter(b => b.checked).length;
+      readyCount.textContent = `${done} / ${boxes.length} ready`;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(boxes.map(b => b.checked)));
+      } catch {}
+    };
+    boxes.forEach(b => b.addEventListener('change', updateReady));
+    updateReady();
+  }
+
+  const shareBtn = document.getElementById('share-guide-btn');
+  if (shareBtn) {
+    shareBtn.addEventListener('click', async () => {
+      const title = 'CUET (PG) 2027 Registration Guide — SSF PU Academic Hub';
+      const url = location.href;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, url });
+          return;
+        } catch {}
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        shareBtn.textContent = 'Link copied';
+        setTimeout(() => { shareBtn.textContent = 'Share guide'; }, 1800);
+      } catch {}
+    });
+  }
+
+  const dialog = document.getElementById('guide-lightbox') as HTMLDialogElement | null;
+  const dialogImg = document.getElementById('guide-lightbox-img') as HTMLImageElement | null;
+  const dialogTitle = document.getElementById('guide-lightbox-title');
+  const closeBtn = document.getElementById('guide-lightbox-close');
+
+  if (dialog && dialogImg && dialogTitle) {
+    document.querySelectorAll<HTMLButtonElement>('[data-zoom-src]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        dialogImg.src = btn.dataset.zoomSrc || '';
+        dialogImg.alt = btn.dataset.zoomTitle || 'Official NTA screen';
+        dialogTitle.textContent = btn.dataset.zoomTitle || '';
+        dialog.showModal();
+      });
+    });
+
+    closeBtn?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  }
+</script>
+
+<style>
+  .reg-primary-btn {
+    background: var(--color-primary-dark) !important;
+    color: var(--color-text-inverse) !important;
+    border-color: var(--color-primary-dark) !important;
+  }
+  .reg-primary-btn:hover {
+    background: var(--color-primary) !important;
+    border-color: var(--color-primary) !important;
+  }
+  .reg-section {
+    margin-top: 2.5rem;
+  }
+  .reg-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.55rem;
+  }
+  .reg-section-head .cuet-section-title {
+    margin: 0;
+  }
+  .ready-badge {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    background: #edf5fc;
+    border: 1px solid #c7ddef;
+    border-radius: 3px;
+    padding: 0.2rem 0.55rem;
+  }
+  .reg-intro {
+    color: var(--color-text-muted);
+    max-width: 48rem;
+    margin-bottom: 1rem;
+  }
+
+  /* Visual image-wise step cards */
+  .visual-steps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+  .visual-step-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 1.1rem;
+    min-width: 0;
+  }
+  .visual-step-card__head h3 {
+    margin: 0.3rem 0 0.75rem;
+    font-size: 1.02rem;
+    color: var(--color-primary-dark);
+  }
+  .visual-step-card__thumb {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    background: #ffffff;
+    overflow: hidden;
+    cursor: zoom-in;
+    aspect-ratio: 16 / 11;
+  }
+  .visual-step-card__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+  }
+  .visual-step-card__zoom {
+    position: absolute;
+    right: 0.55rem;
+    bottom: 0.55rem;
+    padding: 0.22rem 0.55rem;
+    border-radius: 4px;
+    background: rgba(13, 54, 36, 0.88);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .visual-step-card__caption {
+    margin: 0.85rem 0 0;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    line-height: 1.55;
+  }
+
+  /* Perfectly aligned checklist */
+  .ready-list {
+    display: grid;
+    border-top: 1px solid var(--color-border-strong);
+    max-width: 52rem;
+  }
+  .ready-item {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
+    align-items: start;
+    gap: 0.75rem;
+    padding: 0.85rem 0.25rem;
+    border-bottom: 1px solid var(--color-border);
+    cursor: pointer;
+  }
+  .ready-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 0.18rem 0 0;
+    padding: 0;
+    accent-color: var(--color-primary-dark);
+    cursor: pointer;
+  }
+  .ready-item__text {
+    font-size: 0.94rem;
+    line-height: 1.52;
+    color: var(--color-text);
+  }
+  .ready-item input[type="checkbox"]:checked + .ready-item__text {
+    color: var(--color-text-muted);
+    text-decoration: line-through;
+  }
+
+  /* Tables */
+  .reg-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    margin-bottom: 0.75rem;
+  }
+  .reg-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.94rem;
+    text-align: left;
+  }
+  .reg-table th,
+  .reg-table td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: top;
+  }
+  .reg-table th {
+    background: var(--color-surface-alt);
+    color: var(--color-primary-dark);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 700;
+  }
+  .reg-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    color: var(--color-accent);
+  }
+
+  /* Full-size screenshot lightbox */
+  .guide-lightbox {
+    width: min(96vw, 980px);
+    max-height: 92vh;
+    padding: 0;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-md);
+  }
+  .guide-lightbox::backdrop {
+    background: rgba(13, 24, 18, 0.72);
+  }
+  .guide-lightbox__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-bg);
+  }
+  .guide-lightbox__bar strong {
+    font-size: 0.94rem;
+    color: var(--color-primary-dark);
+  }
+  .guide-lightbox__bar button {
+    min-height: 36px;
+    padding: 0.3rem 0.75rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-primary-dark);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .guide-lightbox__body {
+    padding: 0.85rem;
+    overflow: auto;
+    max-height: calc(92vh - 60px);
+    background: #ffffff;
+  }
+  .guide-lightbox__body img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  @media (max-width: 720px) {
+    .visual-steps {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

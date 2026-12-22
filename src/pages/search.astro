@@ -1,0 +1,42 @@
+---
+import CuetShell from '../components/CuetShell.astro';
+import { buildSearchIndex } from '../lib/search';
+const entries = buildSearchIndex();
+---
+<CuetShell title="Search" lead="Find CUET subjects, papers, universities, and resources.">
+  <label class="cuet-search-label">Search subjects, universities or paper codes<input id="cuet-search" type="search" placeholder="Library science, COQP13, Biotechnology, Pondicherry" /></label>
+  <p id="search-count" aria-live="polite"></p>
+  <div class="cuet-grid">
+    {entries.map(e => <a class="cuet-card search-result" href={e.href} data-base-href={e.href} data-category={e.category} data-title={e.title} data-search={e.title + ' ' + e.summary + ' ' + e.keywords}>
+      <span class="cuet-tag">{e.category}</span><h3>{e.title}</h3><small>{e.summary}</small>
+    </a>)}
+  </div>
+</CuetShell>
+<script>
+  import { searchScore } from '../lib/search-match';
+  const input = document.getElementById('cuet-search') as HTMLInputElement;
+  const cards = Array.from(document.querySelectorAll<HTMLAnchorElement>('.search-result'));
+  const grid = cards[0]?.parentElement;
+  input.value = new URLSearchParams(location.search).get('q') || '';
+  function filter() {
+    const q = input.value.trim();
+    let count = 0;
+    const ranked = cards.map(card => ({ card, score: searchScore(q, card.dataset.search!, card.dataset.title) }))
+      .sort((a, b) => b.score - a.score);
+    const fragment = document.createDocumentFragment();
+    ranked.forEach(({ card, score }) => {
+      card.hidden = score < 0;
+      if (!card.hidden) count++;
+      const base = card.dataset.baseHref || card.getAttribute('href') || '';
+      if (card.dataset.category === 'University' && base.startsWith('/cuet/universities#')) {
+        const hash = base.slice(base.indexOf('#'));
+        card.href = q ? `/cuet/universities?q=${encodeURIComponent(q)}${hash}` : base;
+      }
+      fragment.appendChild(card);
+    });
+    grid?.appendChild(fragment);
+    document.getElementById('search-count')!.textContent = count ? count + ' results' : 'No results. Try a subject name, abbreviation or paper code.';
+  }
+  input.addEventListener('input', filter);
+  filter();
+</script>

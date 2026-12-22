@@ -1,0 +1,38 @@
+---
+import CuetShell from '../components/CuetShell.astro';
+import siteData from '../data/site.json';
+
+const { whatsappChannel, cuetPgHelpdesk } = siteData.communityLinks;
+---
+<CuetShell title="Student help" lead="Get support from SSF Pondicherry University or find answers about using SSF PU Academic Hub." hideFooterCommunity={true}>
+  <div class="cuet-grid cuet-grid--2">
+    <article class="cuet-card featured">
+      <span class="cuet-tag">WhatsApp group</span>
+      <h2>CUET PG Helpdesk</h2>
+      <p>Ask doubts about CUET PG paper codes, syllabuses, applications, or report a broken PDF link.</p>
+      <div class="cuet-actions">
+        <a href={cuetPgHelpdesk.url} target="_blank" rel="noopener noreferrer">Join CUET PG Helpdesk ↗</a>
+      </div>
+    </article>
+    <article class="cuet-card">
+      <span class="cuet-tag">WhatsApp channel</span>
+      <h2><span class="ssf-wordmark">SSF</span> Pondicherry University</h2>
+      <p>Follow the official <span class="ssf-wordmark">SSF</span> PU channel for CUET alerts, university admission notices, and campus updates.</p>
+      <div class="cuet-actions">
+        <a href={whatsappChannel.url} target="_blank" rel="noopener noreferrer">Follow WhatsApp Channel ↗</a>
+      </div>
+    </article>
+  </div>
+
+  <h2 class="cuet-section-title">Using this site</h2>
+  <div class="cuet-card help-faqs">
+    <details><summary>Where do the PDFs come from?</summary><p>Paper, key and syllabus links open files hosted directly by NTA or the respective university.</p></details>
+    <details><summary>Where can I check registration dates?</summary><p>Visit <a href="/cuet/updates">Exam updates</a> for official NTA notices and bulletins.</p></details>
+    <details><summary>Found a broken link or outdated eligibility detail?</summary><p>Share the page name in the <a href={cuetPgHelpdesk.url} target="_blank" rel="noopener noreferrer">CUET PG WhatsApp Helpdesk ↗</a> or email <a href={`mailto:${siteData.contactEmail}`}>{siteData.contactEmail}</a> so the team can update it.</p></details>
+  </div>
+</CuetShell>
+<style>
+  .help-faqs { display: grid; gap: .6rem; max-width: 52rem; }
+  .help-faqs summary { cursor: pointer; font-weight: 700; }
+  .help-faqs p { margin: .4rem 0 0; }
+</style>

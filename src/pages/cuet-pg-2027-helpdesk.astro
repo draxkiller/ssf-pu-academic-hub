@@ -1,0 +1,260 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import siteData from '../data/site.json';
+import documents from '../data/nta-pg-documents.json';
+
+const { cuetPgHelpdesk, whatsappChannel } = siteData.communityLinks;
+const telegram = siteData.socialLinks.find(s => s.platform === 'Telegram');
+const instagram = siteData.socialLinks.find(s => s.platform === 'Instagram');
+const xSocial = siteData.socialLinks.find(s => s.platform === 'X (Twitter)');
+
+const title = 'CUET PG 2027 Helpdesk Group | SSF Pondicherry University';
+const description =
+  'Join the official SSF Pondicherry University CUET PG 2027 WhatsApp Helpdesk Group for free guidance on registration (deadline 11 Jan 2027), exams (2 Mar 2027 onwards), paper codes (COQP23 LL.B., HUQP09), and Central University admissions.';
+
+const faqs = [
+  {
+    q: 'How do I join the CUET PG 2027 Helpdesk Group by SSF Pondicherry University?',
+    a: 'Tap the "Join WhatsApp Helpdesk Group" button on this page. It opens the free SSF Pondicherry University student support group directly in WhatsApp.'
+  },
+  {
+    q: 'What is the CUET PG 2027 application deadline?',
+    a: 'Regular online registration closes on 11 January 2027 (up to 11:50 PM IST). A late-fee window (+₹500) runs from 12–15 January 2027, followed by the correction window on 16–18 January 2027.'
+  },
+  {
+    q: 'When will the CUET PG 2027 exam start?',
+    a: 'As per the official NTA Information Bulletin, CUET (PG) 2027 begins on 2 March 2027 onwards in Computer Based Test (CBT) mode.'
+  },
+  {
+    q: 'Is this helpdesk group free to join?',
+    a: 'Yes. The SSF Pondicherry University CUET PG 2027 Helpdesk Group, WhatsApp Channel, and all study resources on SSF PU Academic Hub are completely free.'
+  }
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(item => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a
+    }
+  }))
+};
+---
+<BaseLayout title={title} description={description} hideFooterCommunity>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+
+  <div class="container helpdesk-page">
+    <header class="helpdesk-hero">
+      <p class="cuet-kicker"><span class="ssf-wordmark">SSF</span> Pondicherry University · Free Student Support</p>
+      <h1>CUET PG 2027 Helpdesk Group</h1>
+      <p class="helpdesk-lead">
+        Get verified guidance from Pondicherry University students on CUET (PG) 2027 registration, paper codes,
+        free open-access study material, and Central University admissions.
+      </p>
+      <div class="helpdesk-cta-row">
+        <a class="wa-btn wa-btn--primary" href={cuetPgHelpdesk.url} target="_blank" rel="noopener noreferrer">
+          Join WhatsApp Helpdesk Group <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span>
+        </a>
+        <a class="wa-btn wa-btn--outline" href={whatsappChannel.url} target="_blank" rel="noopener noreferrer">
+          Follow WhatsApp Channel <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span>
+        </a>
+      </div>
+    </header>
+
+    <section class="helpdesk-section" aria-labelledby="dates-heading">
+      <h2 id="dates-heading" class="cuet-section-title">CUET (PG) 2027 key dates</h2>
+      <div class="helpdesk-dates">
+        <div><span>Registration closes</span><strong>11 January 2027 (11:50 PM)</strong></div>
+        <div><span>Late-fee window (+₹500)</span><strong>12–15 January 2027</strong></div>
+        <div><span>Correction window</span><strong>16–18 January 2027</strong></div>
+        <div><span>City intimation slip</span><strong>10 February 2027</strong></div>
+        <div><span>e-Admit card download</span><strong>23 February 2027</strong></div>
+        <div><span>Examination begins (CBT)</span><strong>2 March 2027 onwards</strong></div>
+      </div>
+      <div class="cuet-actions">
+        <a href="/cuet/registration-2027">Visual 2027 Registration Guide →</a>
+        <a href={documents.portal2027} target="_blank" rel="noopener noreferrer">Official NTA Portal ↗</a>
+      </div>
+    </section>
+
+    <section class="helpdesk-section" aria-labelledby="about-group-heading">
+      <h2 id="about-group-heading" class="cuet-section-title">What you get in the helpdesk group</h2>
+      <div class="cuet-grid cuet-grid--2">
+        <article class="cuet-card">
+          <span class="cuet-tag">Application Help</span>
+          <h3>Form &amp; Paper-Code Doubts</h3>
+          <p>Clarify MeriPehchaan / APAAR login steps, live photo rules, and 2027 code changes like <strong>COQP23 (LL.B.)</strong> and <strong>HUQP09 (History / AIHC)</strong>.</p>
+        </article>
+        <article class="cuet-card">
+          <span class="cuet-tag">Free Resources</span>
+          <h3>Direct Syllabuses &amp; PYQs</h3>
+          <p>Fast links to 50 CUET PG paper codes, official NTA syllabus PDFs, shift-wise previous year papers, and free open-access reading bundles.</p>
+        </article>
+        <article class="cuet-card">
+          <span class="cuet-tag">Admissions</span>
+          <h3>29 Central Universities</h3>
+          <p>Check eligibility across Pondicherry University, DU, JNU, BHU, UoH, TISS, and 23 other participating Central Universities.</p>
+        </article>
+        <article class="cuet-card">
+          <span class="cuet-tag">Instant Alerts</span>
+          <h3>Deadlines &amp; Counselling Updates</h3>
+          <p>Timely reminders for registration deadlines, correction windows, city slips, admit cards, answer keys, and university counselling portals.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="helpdesk-section" aria-labelledby="channels-heading">
+      <h2 id="channels-heading" class="cuet-section-title">Other official SSF PU channels</h2>
+      <div class="helpdesk-links">
+        {telegram && (
+          <a href={telegram.url} target="_blank" rel="noopener noreferrer">
+            <strong>Telegram</strong> · {telegram.handle} ↗
+          </a>
+        )}
+        {instagram && (
+          <a href={instagram.url} target="_blank" rel="noopener noreferrer">
+            <strong>Instagram</strong> · {instagram.handle} ↗
+          </a>
+        )}
+        {xSocial && (
+          <a href={xSocial.url} target="_blank" rel="noopener noreferrer">
+            <strong>X (Twitter)</strong> · {xSocial.handle} ↗
+          </a>
+        )}
+      </div>
+    </section>
+
+    <section class="helpdesk-section" aria-labelledby="helpdesk-faq-heading">
+      <h2 id="helpdesk-faq-heading" class="cuet-section-title">Frequently asked questions</h2>
+      <div class="faq-list">
+        {faqs.map(item => (
+          <details class="faq-item">
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <p class="cuet-muted helpdesk-disclaimer">
+      Independent student-run support initiative by Sunni Students Federation (SSF) — Pondicherry University Unit.
+      Not an official website of NTA or Pondicherry University. Always verify final dates and notices at
+      <a href={documents.portal2027} target="_blank" rel="noopener noreferrer">nta.gov.in/exams/cuet-pg ↗</a>.
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .helpdesk-page {
+    padding-top: 2.25rem;
+    padding-bottom: 4.5rem;
+    max-width: 58rem;
+  }
+  .helpdesk-hero {
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .helpdesk-hero h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 4.8vw, 3.1rem);
+    color: var(--color-primary-dark);
+    line-height: 1.1;
+    margin: 0.35rem 0 0.75rem;
+  }
+  .helpdesk-lead {
+    color: var(--color-text-muted);
+    font-size: 1.03rem;
+    max-width: 46rem;
+    margin-bottom: 1.25rem;
+  }
+  .helpdesk-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  .helpdesk-section {
+    margin-top: 2.25rem;
+  }
+  .helpdesk-section .cuet-section-title {
+    margin-top: 0;
+  }
+  .helpdesk-dates {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.15rem 2rem;
+    border-top: 2px solid var(--color-primary-dark);
+    margin-bottom: 1rem;
+  }
+  .helpdesk-dates > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.78rem 0;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 0.93rem;
+  }
+  .helpdesk-dates span {
+    color: var(--color-text-muted);
+  }
+  .helpdesk-dates strong {
+    color: var(--color-primary-dark);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .helpdesk-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  .helpdesk-links a {
+    padding: 0.58rem 0.95rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-primary-dark);
+    font-size: 0.9rem;
+    text-decoration: none;
+  }
+  .helpdesk-links a:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+  .faq-list {
+    border-top: 1px solid var(--color-border-strong);
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--color-border);
+  }
+  .faq-item summary {
+    padding: 1rem 0.15rem;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--color-primary-dark);
+    list-style: none;
+  }
+  .faq-item p {
+    margin: 0 0 1rem;
+    color: var(--color-text-muted);
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+  .helpdesk-disclaimer {
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-border);
+  }
+  @media (max-width: 640px) {
+    .helpdesk-dates {
+      grid-template-columns: 1fr;
+    }
+    .helpdesk-cta-row .wa-btn {
+      width: 100%;
+      min-height: 44px;
+    }
+  }
+</style>

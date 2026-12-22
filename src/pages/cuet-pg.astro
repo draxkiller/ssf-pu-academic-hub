@@ -1,0 +1,60 @@
+---
+import CuetShell from '../components/CuetShell.astro';
+import subjects from '../data/cuet-pg-subjects.json';
+import { pgLibrary as papers } from '../lib/cuet-pg-library';
+import { subjectKeywords } from '../lib/subject-search';
+
+const totalCodes = new Set(Object.values(subjects).flatMap(group => Object.values(group))).size;
+const codesWithPapers = new Set(papers.map(p => p.code));
+---
+<CuetShell title="CUET PG" lead={`Choose from ${totalCodes} paper codes for official syllabuses, direct open-access reading, previous year papers, and accepting universities.`}>
+  <div class="cuet-actions">
+    <a href="/cuet/registration-2027">2027 Registration Guide →</a>
+    <a href="/admissions/cuet-pg/papers">All PG papers →</a>
+    <a href="/admissions/cuet-pg/syllabus">All PG syllabuses →</a>
+    <a href="/ask">Ask a question →</a>
+  </div>
+
+  <label class="cuet-search-label">Filter subjects
+    <input id="pg-subject-filter" type="search" placeholder="Economics, COQP11, Malayalam, Forensic Science..." />
+  </label>
+  <p id="pg-subject-count" class="cuet-muted" aria-live="polite"></p>
+
+  {Object.entries(subjects).map(([group, entries]) => (
+    <section class="pg-group">
+      <h2 class="cuet-section-title">{group}</h2>
+      <div class="cuet-grid">
+        {Object.entries(entries).map(([name, code]) => (
+          <a class="cuet-card pg-subject-card" href={'/cuet/subject/' + code} data-search={name + ' ' + subjectKeywords(code)}>
+            <span class="cuet-tag">{code}</span>
+            <h3>{name}</h3>
+            <strong class="card-cta">
+              {codesWithPapers.has(code) ? 'Syllabus, papers & reading →' : 'Syllabus & free reading →'}
+            </strong>
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
+</CuetShell>
+<script>
+  import { searchScore } from '../lib/search-match';
+  const input = document.getElementById('pg-subject-filter') as HTMLInputElement;
+  const countEl = document.getElementById('pg-subject-count')!;
+  function filter() {
+    let total = 0;
+    document.querySelectorAll<HTMLElement>('.pg-group').forEach(section => {
+      let visible = 0;
+      section.querySelectorAll<HTMLElement>('.pg-subject-card').forEach(card => {
+        card.hidden = searchScore(input.value, card.dataset.search!) < 0;
+        if (!card.hidden) visible++;
+      });
+      section.hidden = visible === 0;
+      total += visible;
+    });
+    countEl.textContent = input.value.trim()
+      ? (total ? `Showing ${total} matching subjects` : 'No matching subjects. Try another name or paper code.')
+      : '';
+  }
+  input.addEventListener('input', filter);
+</script>

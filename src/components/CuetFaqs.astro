@@ -1,0 +1,64 @@
+---
+const faqs = [
+  ['When is CUET (PG) 2027 registration open?', 'Online registration runs from 21 December 2026 to 11 January 2027 (up to 11:50 PM), with a late-fee window (+₹500) from 12–15 January 2027 and corrections from 16–18 January 2027. Exams begin 2 March 2027 onwards.'],
+  ['Who can appear for CUET (PG) 2027?', 'Graduates and students appearing in their final bachelor’s year are eligible. There is no age limit for appearing in CUET (PG) 2027, though individual universities may set programme-specific requirements.'],
+  ['How many test papers can I choose?', 'You can choose up to 4 test papers in CUET (PG) 2027 and up to 4 exam city preferences. For 3-year LL.B., NTA introduced a dedicated paper code (COQP23) in 2027, while Ancient Indian History (HUQP01) is merged into HUQP09.'],
+  ['What is the exam pattern and marking scheme?', 'Each paper is a 90-minute Computer Based Test (CBT) with 75 MCQs worth 300 marks: +4 for each correct answer, −1 for each incorrect answer, and 0 for unattempted questions.'],
+  ['Does a CUET score guarantee admission?', 'No. Participating universities conduct their own admission, eligibility verification, merit lists, and counselling processes independently.'],
+  ['Where can I apply and download the 2027 bulletin?', 'Apply only online at nta.gov.in/exams/cuet-pg using My NTA Profile and MeriPehchaan / APAAR sign-in. Full dates, fees, and upload specs are in our 2027 Registration Guide.']
+];
+---
+<div class="faq-list">
+  {faqs.map(([question, answer]) => (
+    <details class="faq-item">
+      <summary>{question}</summary>
+      <p>{answer}</p>
+    </details>
+  ))}
+</div>
+<style>
+  .faq-list {
+    border-top: 1px solid var(--color-border-strong);
+    max-width: 52rem;
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--color-border);
+  }
+  .faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.05rem 0.15rem;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.98rem;
+    color: var(--color-primary-dark);
+    list-style: none;
+  }
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-item summary::after {
+    content: '+';
+    font-family: var(--font-mono);
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--color-accent);
+    flex-shrink: 0;
+    line-height: 1;
+  }
+  .faq-item[open] summary::after {
+    content: '−';
+  }
+  .faq-item summary:hover {
+    color: var(--color-accent);
+  }
+  .faq-item p {
+    margin: 0 0 1.15rem;
+    padding-right: 2rem;
+    color: var(--color-text-muted);
+    font-size: 0.94rem;
+    line-height: 1.65;
+  }
+</style>

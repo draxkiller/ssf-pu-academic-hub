@@ -1,0 +1,337 @@
+---
+import CuetShell from '../components/CuetShell.astro';
+import siteData from '../data/site.json';
+
+const { cuetPgHelpdesk } = siteData.communityLinks;
+const telegram = siteData.socialLinks.find(s => s.platform === 'Telegram');
+const queryEndpoint = siteData.queryEndpoint || '';
+---
+<CuetShell
+  title="Ask a question"
+  lead="Send your CUET (PG) 2027, paper-code, syllabus, or admission doubt with your email or phone number."
+  hideFooterCommunity={true}
+>
+  <div class="ask-layout">
+    <form id="ask-form" class="cuet-card ask-form" data-endpoint={queryEndpoint} novalidate>
+      <div class="ask-field">
+        <label for="ask-name">Your name <span class="ask-opt">(optional)</span></label>
+        <input id="ask-name" name="name" type="text" autocomplete="name" placeholder="e.g. Fathima / Arjun" />
+      </div>
+
+      <div class="ask-field">
+        <label for="ask-contact">Email or phone number <span class="ask-req">*</span></label>
+        <input
+          id="ask-contact"
+          name="contact"
+          type="text"
+          autocomplete="email"
+          required
+          placeholder="e.g. student@example.com or +91 98765 43210"
+        />
+      </div>
+
+      <div class="ask-field">
+        <label for="ask-topic">Topic / exam</label>
+        <select id="ask-topic" name="topic">
+          <option value="CUET PG 2027 Registration">CUET PG 2027 Registration</option>
+          <option value="Paper Codes & Eligibility">Paper Codes &amp; Eligibility (COQP23 / HUQP09 / etc.)</option>
+          <option value="Syllabus & Study Material">Syllabus, PYQs &amp; Study Material</option>
+          <option value="University Admissions">University Admissions &amp; Counselling</option>
+          <option value="Broken Link / Website Issue">Broken Link / Website Issue</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="ask-field">
+        <label for="ask-question">Your question <span class="ask-req">*</span></label>
+        <textarea
+          id="ask-question"
+          name="question"
+          rows="5"
+          required
+          placeholder="Write your question clearly — mention your subject/paper code and target university if relevant."
+        ></textarea>
+      </div>
+
+      <p id="ask-error" class="ask-error" role="alert" hidden></p>
+
+      <div class="ask-actions">
+        <button type="submit" id="ask-submit" class="ask-submit-btn">Submit question</button>
+        <button type="reset" class="share-button">Clear</button>
+      </div>
+
+      <div id="ask-success" class="ask-success" role="status" aria-live="polite" hidden>
+        <strong id="ask-success-title">Query submitted</strong>
+        <p id="ask-success-body"></p>
+        <div id="ask-fallback-links" class="cuet-actions" hidden>
+          <a href={cuetPgHelpdesk.url} target="_blank" rel="noopener noreferrer">Open WhatsApp Helpdesk Group ↗</a>
+          {telegram && <a href={telegram.url} target="_blank" rel="noopener noreferrer">Open Telegram ({telegram.handle}) ↗</a>}
+        </div>
+      </div>
+    </form>
+
+    <aside class="cuet-card ask-side">
+      <span class="cuet-tag">Need a faster reply?</span>
+      <h2>Direct student helpdesk</h2>
+      <p>
+        Volunteers from <strong><span class="ssf-wordmark">SSF</span> Pondicherry University</strong> check doubts regularly.
+        For quicker answers or document help, join the WhatsApp group directly.
+      </p>
+      <div class="cuet-actions">
+        <a href={cuetPgHelpdesk.url} target="_blank" rel="noopener noreferrer">Join WhatsApp Helpdesk ↗</a>
+        <a href="/cuet/registration-2027">2027 Registration Guide →</a>
+      </div>
+      <p class="cuet-muted ask-privacy">
+        Email us directly: <a href={`mailto:${siteData.contactEmail}`}>{siteData.contactEmail}</a>
+      </p>
+      <p class="cuet-muted ask-privacy">
+        Privacy note: share only the email or phone number where you want a reply. Do not post passwords, OTPs, or Aadhaar numbers.
+      </p>
+    </aside>
+  </div>
+</CuetShell>
+
+<script>
+  const form = document.getElementById('ask-form') as HTMLFormElement | null;
+  const nameEl = document.getElementById('ask-name') as HTMLInputElement | null;
+  const contactEl = document.getElementById('ask-contact') as HTMLInputElement | null;
+  const topicEl = document.getElementById('ask-topic') as HTMLSelectElement | null;
+  const questionEl = document.getElementById('ask-question') as HTMLTextAreaElement | null;
+  const errorEl = document.getElementById('ask-error');
+  const submitBtn = document.getElementById('ask-submit') as HTMLButtonElement | null;
+  const successBox = document.getElementById('ask-success');
+  const successTitle = document.getElementById('ask-success-title');
+  const successBody = document.getElementById('ask-success-body');
+  const fallbackLinks = document.getElementById('ask-fallback-links');
+
+  const isValidContact = (val: string) => {
+    const trimmed = val.trim();
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed);
+    const digits = trimmed.replace(/\D/g, '');
+    const phoneOk = digits.length >= 10 && digits.length <= 15;
+    return emailOk || phoneOk;
+  };
+
+  if (form && contactEl && topicEl && questionEl && errorEl && successBox && successTitle && successBody && fallbackLinks) {
+    const showError = (msg: string) => {
+      errorEl.textContent = msg;
+      errorEl.hidden = false;
+      successBox.hidden = true;
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorEl.hidden = true;
+      successBox.hidden = true;
+      fallbackLinks.hidden = true;
+
+      const name = (nameEl?.value || '').trim();
+      const contact = contactEl.value.trim();
+      const topic = topicEl.value;
+      const question = questionEl.value.trim();
+
+      if (!isValidContact(contact)) {
+        showError('Please enter a valid email address or a 10–15 digit phone number.');
+        contactEl.focus();
+        return;
+      }
+      if (question.length < 10) {
+        showError('Please write your question (at least 10 characters) so volunteers can help you.');
+        questionEl.focus();
+        return;
+      }
+
+      const endpoint = (form.dataset.endpoint || '').trim();
+
+      if (endpoint) {
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Sending...';
+        }
+        try {
+          const isAppsScript = /script\.google\.com\/macros\/s\//i.test(endpoint);
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            redirect: 'follow',
+            headers: isAppsScript
+              ? { 'Content-Type': 'text/plain;charset=utf-8' }
+              : { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+              name,
+              contact,
+              topic,
+              question,
+              pageUrl: window.location.href,
+              submittedAt: new Date().toISOString()
+            })
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json().catch(() => null);
+          if (data && data.ok === false) throw new Error(data.error || 'Request failed');
+          form.reset();
+          successTitle.textContent = 'Question sent!';
+          successBody.textContent = 'Thank you. Our SSF PU student volunteers received your query and will reach out on ' + contact + '.';
+          successBox.hidden = false;
+          successBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } catch (err) {
+          console.error('Ask form submit failed:', err);
+          showError('Could not send right now. Please try again or post your question in the WhatsApp Helpdesk Group.');
+          fallbackLinks.hidden = false;
+          successTitle.textContent = 'Use direct helpdesk';
+          successBody.textContent = 'You can post your question directly in the group below.';
+          successBox.hidden = false;
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Submit question';
+          }
+        }
+        return;
+      }
+
+      const formatted = [
+        `*SSF PU Academic Hub — Student Query*`,
+        name ? `Name: ${name}` : null,
+        `Contact: ${contact}`,
+        `Topic: ${topic}`,
+        `Question: ${question}`
+      ].filter(Boolean).join('\n');
+
+      try {
+        await navigator.clipboard.writeText(formatted);
+        successTitle.textContent = 'Question formatted & copied!';
+        successBody.textContent = 'Your query (with your email/phone) is copied to your clipboard. Tap below to paste and send it to the SSF PU Helpdesk Group or Telegram.';
+      } catch {
+        successTitle.textContent = 'Ready to send';
+        successBody.textContent = 'Tap below to open the SSF PU Helpdesk Group or Telegram and share your question with your contact details.';
+      }
+      fallbackLinks.hidden = false;
+      successBox.hidden = false;
+    });
+
+    form.addEventListener('reset', () => {
+      errorEl.hidden = true;
+      successBox.hidden = true;
+      fallbackLinks.hidden = true;
+    });
+  }
+</script>
+
+<style>
+  .ask-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.85fr);
+    gap: 1.15rem;
+    align-items: start;
+  }
+  .ask-form {
+    display: grid;
+    gap: 1rem;
+  }
+  .ask-field {
+    display: grid;
+    gap: 0.35rem;
+  }
+  .ask-field label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--color-primary-dark);
+  }
+  .ask-opt {
+    font-weight: 500;
+    color: var(--color-text-muted);
+    font-size: 0.82rem;
+  }
+  .ask-req {
+    color: #9e2a2b;
+  }
+  .ask-field input,
+  .ask-field select,
+  .ask-field textarea {
+    width: 100%;
+    padding: 0.68rem 0.85rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 1rem;
+    transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  }
+  .ask-field textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+  .ask-field input:focus,
+  .ask-field select:focus,
+  .ask-field textarea:focus {
+    background: var(--color-surface);
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(32, 115, 187, 0.14);
+    outline: none;
+  }
+  .ask-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+  }
+  .ask-submit-btn {
+    min-height: 44px;
+    padding: 0.68rem 1.35rem;
+    border: 1px solid var(--color-primary-dark);
+    border-radius: var(--radius-sm);
+    background: var(--color-primary-dark);
+    color: var(--color-text-inverse);
+    font: inherit;
+    font-size: 0.94rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .ask-submit-btn:hover:not(:disabled) {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+  }
+  .ask-submit-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+  .ask-error {
+    margin: 0;
+    color: #8b221d;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .ask-success {
+    padding: 1rem 1.1rem;
+    border: 1px solid #c7ddef;
+    border-left: 3px solid var(--color-accent);
+    border-radius: var(--radius-sm);
+    background: #edf5fc;
+  }
+  .ask-success strong {
+    display: block;
+    color: var(--color-primary-dark);
+    margin-bottom: 0.25rem;
+  }
+  .ask-success p {
+    margin: 0 0 0.55rem;
+    font-size: 0.9rem;
+    color: var(--color-text);
+  }
+  .ask-privacy {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-border);
+    font-size: 0.84rem;
+  }
+  @media (max-width: 780px) {
+    .ask-layout {
+      grid-template-columns: 1fr;
+    }
+    .ask-submit-btn {
+      flex: 1 1 auto;
+    }
+  }
+</style>

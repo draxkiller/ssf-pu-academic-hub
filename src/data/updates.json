@@ -1,0 +1,43 @@
+[
+  {
+    "id": "cuet-pg-2027-registration-open",
+    "exam": "CUET PG 2027",
+    "date": "21 December 2026",
+    "title": "CUET (PG) 2027 online registration is open",
+    "homeSummary": "Apply online from 21 December 2026 to 11 January 2027 (up to 11:50 PM). Exams begin 2 March 2027 onwards; 109 subjects including new COQP23 (LL.B.).",
+    "summary": "NTA has invited online application forms for CUET (PG) 2027 from 21 December 2026 to 11 January 2027 (11:50 PM), with a late-fee window from 12–15 January 2027 (+₹500) and correction window from 16–18 January 2027.",
+    "documentKey": "notice2027",
+    "linkLabel": "Open Public Notice PDF",
+    "featured": true
+  },
+  {
+    "id": "cuet-pg-2027-information-bulletin",
+    "exam": "CUET PG 2027",
+    "date": "21 December 2026",
+    "title": "CUET (PG) 2027 Information Bulletin",
+    "summary": "Official 2027 bulletin detailing exam dates, category-wise fees, MeriPehchaan / APAAR registration, live photo capture, 109 paper codes (including new COQP23 LL.B. and HUQP01 merged into HUQP09), and 271 exam cities.",
+    "documentKey": "bulletin2027",
+    "linkLabel": "Open 2027 Bulletin PDF",
+    "featured": false
+  },
+  {
+    "id": "cuet-pg-2027-document-advisory",
+    "exam": "CUET PG 2027",
+    "date": "14 December 2026",
+    "title": "Document update advisory",
+    "summary": "NTA guidance on updating Aadhaar, UDID, and category certificates (EWS, SC, ST, OBC-NCL) before filling the CUET PG 2027 application.",
+    "documentKey": "advisory2027",
+    "linkLabel": "Open advisory PDF",
+    "featured": false
+  },
+  {
+    "id": "cuet-pg-2026-information-bulletin",
+    "exam": "CUET PG 2026",
+    "date": "2026",
+    "title": "2026 Information Bulletin (Archive)",
+    "summary": "Previous cycle reference bulletin for the 2026 examination.",
+    "documentKey": "bulletin2026",
+    "linkLabel": "Open 2026 Bulletin PDF",
+    "featured": false
+  }
+]

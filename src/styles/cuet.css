@@ -1,0 +1,543 @@
+/*
+ * Editorial layout, cards, hairline lists, and hero components — SSF CUET Desk
+ */
+
+.cuet-shell {
+  padding-top: 2.25rem;
+  padding-bottom: 5rem;
+}
+
+.cuet-heading {
+  margin: 0.75rem 0 2.25rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+  max-width: 52rem;
+}
+
+.cuet-heading h1,
+.cuet-hero h1 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  font-size: clamp(2.15rem, 4.6vw, 3.45rem);
+  line-height: 1.07;
+  margin: 0.4rem 0 0.9rem;
+  letter-spacing: -0.025em;
+}
+
+.cuet-kicker {
+  color: var(--color-accent);
+  text-transform: uppercase;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.35rem;
+}
+
+/* Homepage institutional banner */
+.site-banner {
+  background: #03260f;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-banner__inner {
+  padding-left: 0;
+  padding-right: 0;
+  max-width: 1440px;
+}
+
+.site-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1600 / 533;
+  object-fit: cover;
+}
+
+/* Balanced 2-Column Editorial Hero */
+.cuet-hero {
+  background: var(--color-surface);
+  padding: clamp(2.2rem, 5vw, 3.75rem) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cuet-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(240px, 0.85fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: end;
+}
+
+.cuet-hero p,
+.cuet-heading p {
+  max-width: 44rem;
+  color: var(--color-text-muted);
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+
+/* Search & quick chips */
+.hero-search,
+.cuet-search-label {
+  display: flex;
+  gap: 0.55rem;
+  margin-top: 1.35rem;
+  max-width: 38rem;
+}
+
+.hero-search input,
+.cuet-search-label input {
+  min-width: 0;
+  flex: 1;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.78rem 0.95rem;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1rem;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.hero-search input:focus,
+.cuet-search-label input:focus {
+  background: var(--color-surface);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(32, 115, 187, 0.14);
+  outline: none;
+}
+
+.hero-search button,
+.share-button {
+  border: 1px solid var(--color-primary-dark);
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-dark);
+  color: var(--color-text-inverse);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 0.72rem 1.2rem;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.hero-search button:hover {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.share-button {
+  background: var(--color-surface);
+  color: var(--color-primary-dark);
+  border-color: var(--color-border-strong);
+}
+
+.share-button:hover {
+  border-color: var(--color-primary-dark);
+  background: var(--color-surface-alt);
+}
+
+.hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.hero-chips a {
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.hero-chips a:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* Grids & Cards (restrained editorial surface) */
+.cuet-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.cuet-grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cuet-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.35rem 1.4rem;
+  color: var(--color-text);
+  text-decoration: none;
+  min-width: 0;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+a.cuet-card:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.cuet-card.featured {
+  background: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+  color: var(--color-text-inverse);
+}
+
+a.cuet-card.featured:hover {
+  background: #11432d;
+  border-color: var(--color-accent);
+}
+
+.cuet-card.featured p {
+  color: #cfe2d6;
+}
+
+.cuet-card.featured .cuet-tag {
+  color: #96cbff;
+}
+
+.cuet-card.featured .cuet-actions a {
+  background: var(--color-surface);
+  color: var(--color-primary-dark);
+  border-color: var(--color-surface);
+}
+
+.cuet-card.featured .cuet-actions a:hover {
+  background: #edf4ef;
+}
+
+.cuet-card h2,
+.cuet-card h3 {
+  margin: 0.45rem 0 0.35rem;
+  color: inherit;
+}
+
+.cuet-card p {
+  margin: 0.25rem 0 0.9rem;
+  color: var(--color-text-muted);
+  font-size: 0.93rem;
+}
+
+.cuet-card strong.card-cta {
+  margin-top: auto;
+  padding-top: 0.45rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.cuet-card.featured strong.card-cta {
+  color: #ffffff;
+}
+
+a.cuet-card:hover strong.card-cta {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Typographic metadata label (replaces noisy rounded pill bubbles) */
+.cuet-tag {
+  display: inline-block;
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  color: var(--color-accent);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Section rhythm & dividers */
+.cuet-section {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.cuet-section-title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  margin: 2.75rem 0 1.1rem;
+  color: var(--color-primary-dark);
+  font-size: clamp(1.35rem, 2.5vw, 1.65rem);
+  letter-spacing: -0.018em;
+}
+
+.cuet-section > .cuet-section-title:first-child {
+  margin-top: 0;
+}
+
+.cuet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0.9rem 0;
+}
+
+.cuet-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.48rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-primary-border);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+  font-weight: 600;
+  font-size: 0.88rem;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.cuet-actions a:hover {
+  background: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+  color: var(--color-text-inverse);
+}
+
+.cuet-muted {
+  color: var(--color-text-muted);
+  font-size: 0.89rem;
+}
+
+.cuet-search-label {
+  align-items: center;
+  flex-wrap: wrap;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--color-primary-dark);
+}
+
+/* Editorial Noticeboard Rows (replaces repetitive cards on Updates & Homepage notice) */
+.notice-board {
+  border-top: 1px solid var(--color-border-strong);
+}
+
+.notice-row {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 0.75rem 1.75rem;
+  padding: 1.35rem 0;
+  border-bottom: 1px solid var(--color-border);
+  align-items: start;
+}
+
+.notice-row__meta {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding-top: 0.25rem;
+}
+
+.notice-row__body h2,
+.notice-row__body h3 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 0.35rem;
+  color: var(--color-primary-dark);
+}
+
+.notice-row__body p {
+  margin: 0 0 0.75rem;
+  color: var(--color-text-muted);
+  font-size: 0.94rem;
+  max-width: 60ch;
+}
+
+.notice-row__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.89rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.notice-row__link:hover {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+}
+
+/* Refined WhatsApp Channel & Helpdesk Actions */
+.hero-wa-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.35rem;
+}
+
+.wa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1.1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.wa-btn--primary,
+a.wa-btn--primary {
+  background: var(--color-primary);
+  color: #ffffff;
+  border: 1px solid var(--color-primary);
+}
+
+.wa-btn--primary:hover,
+a.wa-btn--primary:hover {
+  background: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+  color: #ffffff;
+}
+
+.wa-btn--channel,
+a.wa-btn--channel {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.wa-btn--channel:hover,
+a.wa-btn--channel:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.wa-btn--outline,
+a.wa-btn--outline {
+  background: var(--color-surface);
+  color: var(--color-primary-dark);
+  border: 1px solid var(--color-border-strong);
+}
+
+.wa-btn--outline:hover,
+a.wa-btn--outline:hover {
+  border-color: var(--color-primary-dark);
+  background: var(--color-surface-alt);
+  color: var(--color-primary-dark);
+}
+
+.desk-footer__wa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.15rem;
+  padding: 1.25rem 1.4rem;
+  margin-bottom: 1.75rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.desk-footer__wa strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  color: #ffffff;
+}
+
+.desk-footer__wa p {
+  margin: 0;
+  color: #cde0d4;
+  font-size: 0.89rem;
+}
+
+.desk-footer__wa-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.desk-footer__wa .wa-btn--primary {
+  background: #ffffff;
+  color: var(--color-primary-dark);
+  border-color: #ffffff;
+}
+
+.desk-footer__wa .wa-btn--primary:hover {
+  background: #eaf3ee;
+  color: var(--color-primary-dark);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 850px) {
+  .cuet-hero__grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+
+  .cuet-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .cuet-grid,
+  .cuet-grid--2 {
+    grid-template-columns: 1fr;
+  }
+
+  .notice-row {
+    grid-template-columns: 1fr;
+    gap: 0.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-search {
+    flex-direction: column;
+  }
+
+  .hero-search button {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .hero-wa-cta .wa-btn {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .desk-footer__wa-actions {
+    width: 100%;
+  }
+
+  .desk-footer__wa-actions .wa-btn {
+    flex: 1 1 100%;
+    min-height: 44px;
+  }
+}

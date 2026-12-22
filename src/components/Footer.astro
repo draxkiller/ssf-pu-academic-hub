@@ -1,0 +1,48 @@
+---
+import Brand from './Brand.astro';
+import siteData from '../data/site.json';
+
+interface Props {
+  hideCommunity?: boolean;
+}
+
+const { hideCommunity = false } = Astro.props;
+const { whatsappChannel, cuetPgHelpdesk } = siteData.communityLinks;
+---
+<footer class="desk-footer">
+  <div class="container">
+    {!hideCommunity && (
+      <div class="desk-footer__wa">
+        <div>
+          <strong>Don&rsquo;t miss NTA deadlines or university counselling notices</strong>
+          <p>Join thousands of aspirants on the <span class="ssf-wordmark">SSF</span> Pondicherry University WhatsApp Channel &amp; CUET PG Helpdesk Group.</p>
+        </div>
+        <div class="desk-footer__wa-actions">
+          <a class="wa-btn wa-btn--primary" href={cuetPgHelpdesk.url} target="_blank" rel="noopener noreferrer">Join PG Helpdesk Group <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
+          <a class="wa-btn wa-btn--channel" href={whatsappChannel.url} target="_blank" rel="noopener noreferrer">Follow WhatsApp Channel <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
+        </div>
+      </div>
+    )}
+    <div class="desk-footer__top">
+      <a class="desk-footer__brand" href="/"><Brand /><span>PU Academic Hub</span></a>
+      <nav aria-label="Footer navigation">
+        <a href="/cuet/registration-2027">How to Apply (2027)</a>
+        <a href="/about">About</a>
+        <a href="/cuet/resources">Resources</a>
+        <a href="/cuet/updates">Updates</a>
+        <a href="/help">Help</a>
+      </nav>
+    </div>
+    <div class="desk-footer__meta">
+      <p>Student-run resource by <span class="ssf-wordmark">SSF</span> Pondicherry University. Verify examination information with the National Testing Agency.</p>
+      <div class="desk-footer__social" aria-label="SSF Pondicherry University social media">
+        <a href={`mailto:${siteData.contactEmail}`}>Email</a>
+        {siteData.socialLinks.map(social => (
+          <a href={social.url} target="_blank" rel="noopener noreferrer">
+            {social.platform === 'X (Twitter)' ? 'X' : social.platform} <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</footer>

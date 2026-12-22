@@ -1,0 +1,200 @@
+---
+import CuetShell from '../../../components/CuetShell.astro';
+import subjects from '../../../data/cuet-pg-subjects.json';
+import { pgLibrary as papers } from '../../../lib/cuet-pg-library';
+import syllabuses from '../../../data/cuet-pg-syllabuses.json';
+import { featuredUniversities } from '../../../data/featured-universities';
+import { courseDetails } from '../../../data/university-course-details';
+import { subjectReading } from '../../../data/subject-reading';
+import documents from '../../../data/nta-pg-documents.json';
+
+export function getStaticPaths() {
+  const codes = [...new Set(Object.values(subjects).flatMap(group => Object.values(group)))];
+  return codes.map(code => ({ params: { code }, props: { code } }));
+}
+
+const { code } = Astro.props;
+const entries = papers.filter(p => p.code === code).sort((a, b) => b.year - a.year);
+const mappedNames = [...new Set(
+  Object.values(subjects).flatMap(group =>
+    Object.entries(group).filter(([, c]) => c === code).map(([label]) => label)
+  )
+)];
+const name = mappedNames.length > 1 ? mappedNames.join(' / ') : (entries[0]?.subject || mappedNames[0] || code);
+const syllabus = syllabuses[code as keyof typeof syllabuses];
+const readings = subjectReading[code] || [];
+
+const notice2027Map: Record<string, string> = {
+  COQP23: 'New in CUET (PG) 2027: NTA introduced COQP23 as a dedicated paper for 3-year LL.B. programmes. Check the official 2027 NTA portal for the updated syllabus and participating law faculties.',
+  COQP11: '2027 paper-code update: COQP11 is now the General paper. Candidates applying for 3-year LL.B. programmes should check whether their target university requires the new dedicated COQP23 (LL.B.) paper.',
+  HUQP01: '2027 paper-code update: NTA merged Ancient Indian History, Culture & Archaeology (HUQP01) into HUQP09 for CUET (PG) 2027. Select HUQP09 when filling the 2027 application form.',
+  HUQP09: '2027 paper-code update: HUQP09 now covers History, Ancient Indian History, Culture & Archaeology (formerly HUQP01), and History of Art (formerly HUQP10).'
+};
+const notice2027 = notice2027Map[code];
+
+const acceptingUniversities = featuredUniversities
+  .map(u => {
+    const matchingCourses = u.courses
+      .map(course => ({ course, detail: courseDetails[u.short]?.[course] }))
+      .filter(item => {
+        if (!item.detail?.paper) return false;
+        return item.detail.paper.split('/').map(p => p.trim()).includes(code);
+      });
+    return { ...u, matchingCourses };
+  })
+  .filter(u => u.matchingCourses.length > 0);
+---
+<CuetShell title={name} lead={'CUET PG · Paper code ' + code}>
+  {notice2027 && (
+    <aside class="subject-2027-note" role="note">
+      <strong>CUET (PG) 2027 update</strong>
+      <p>{notice2027} <a href="/cuet/registration-2027">View 2027 registration guide →</a></p>
+    </aside>
+  )}
+  <div class="cuet-actions">
+    {syllabus ? (
+      <a href={syllabus} target="_blank" rel="noopener noreferrer">Official syllabus PDF ↗</a>
+    ) : (
+      <a href={documents.portal2027} target="_blank" rel="noopener noreferrer">Check 2027 NTA Portal ↗</a>
+    )}
+    <a href="/ask">Ask a doubt →</a>
+    <button type="button" class="share-button" data-share-subject={name + ' (' + code + ')'}>Copy link</button>
+  </div>
+
+  <h2 class="cuet-section-title">Previous year papers</h2>
+  {entries.length > 0 ? (
+    <div class="cuet-grid">
+      {entries.map(p => <article class="cuet-card">
+        <span class="cuet-tag">{p.year}</span><h3>{p.shift ? 'Shift ' + p.shift : 'Final answer key'}</h3>
+        <div class="cuet-actions">
+          {p.paperUrl && <a href={p.paperUrl} target="_blank" rel="noopener noreferrer">Question paper ↗</a>}
+          {p.keyUrl && <a href={p.keyUrl} target="_blank" rel="noopener noreferrer">Answer key ↗</a>}
+        </div>
+        <small class="cuet-muted">{p.keySessions.map(s => s.date).join(' · ') ? 'Key dates · ' + [...new Set(p.keySessions.map(s => s.date))].join(', ') : ''}</small>
+      </article>)}
+    </div>
+  ) : (
+    <article class="cuet-card">
+      <span class="cuet-tag">NTA Archive</span>
+      <h3>Direct papers coming soon for {code}</h3>
+      <p>The official syllabus PDF is available above. You can also search past question papers directly in NTA's downloads portal.</p>
+      <div class="cuet-actions">
+        <a href="https://examination.nta.gov.in/downloads/" target="_blank" rel="noopener noreferrer">Open NTA Downloads ↗</a>
+      </div>
+    </article>
+  )}
+
+  <section>
+    <h2 class="cuet-section-title">Free study material & open access reading</h2>
+    {readings.length > 0 ? (
+      <div class="cuet-grid cuet-grid--2">
+        {readings.map(item => (
+          <article class="cuet-card">
+            <span class="cuet-tag">{item.format} · {item.source}</span>
+            <h3>{item.title}</h3>
+            {item.note && <p>{item.note}</p>}
+            <div class="cuet-actions">
+              <a href={item.url} target="_blank" rel="noopener noreferrer">Open material ↗</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    ) : (
+      <div class="cuet-grid cuet-grid--2">
+        <article class="cuet-card">
+          <span class="cuet-tag">Open Access Portal</span>
+          <h3>e-PG Pathshala (INFLIBNET)</h3>
+          <p>Browse postgraduate e-text modules and self-learning content across 70+ subjects.</p>
+          <div class="cuet-actions">
+            <a href="https://epgp.inflibnet.ac.in/" target="_blank" rel="noopener noreferrer">Visit e-PG Pathshala ↗</a>
+          </div>
+        </article>
+        <article class="cuet-card">
+          <span class="cuet-tag">Free Courses</span>
+          <h3>SATHEE CUET PG & SWAYAM</h3>
+          <p>Free video lectures and course modules from IIT Kanpur SATHEE and SWAYAM.</p>
+          <div class="cuet-actions">
+            <a href="https://sathee.iitk.ac.in/exams/cuet/pg/courses" target="_blank" rel="noopener noreferrer">SATHEE PG ↗</a>
+            <a href="https://swayam.gov.in/" target="_blank" rel="noopener noreferrer">SWAYAM ↗</a>
+          </div>
+        </article>
+      </div>
+    )}
+  </section>
+
+  {acceptingUniversities.length > 0 && (
+    <section>
+      <h2 class="cuet-section-title">Universities accepting {code} (2026–27)</h2>
+      <div class="cuet-grid">
+        {acceptingUniversities.map(u => (
+          <article class="cuet-card">
+            <span class="cuet-tag">{u.short} · {u.city}</span>
+            <h3>{u.name}</h3>
+            <ul class="uni-course-hits">
+              {u.matchingCourses.map(({ course, detail }) => (
+                <li>
+                  <strong>{course}</strong>
+                  {detail?.eligibility && <small> — {detail.eligibility}</small>}
+                </li>
+              ))}
+            </ul>
+            <div class="cuet-actions">
+              <a href={'/cuet/universities#' + u.short.toLowerCase()}>Course details →</a>
+              <a href={u.source} target="_blank" rel="noopener noreferrer">Prospectus ↗</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <p class="cuet-muted">For rescheduled papers, compare question IDs and exam dates with the final key. Source: National Testing Agency, Government of India.</p>
+</CuetShell>
+<script>
+  const shareBtn = document.querySelector<HTMLButtonElement>('[data-share-subject]');
+  if (shareBtn) {
+    shareBtn.addEventListener('click', async () => {
+      const title = shareBtn.dataset.shareSubject || document.title;
+      const url = location.href;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, url });
+          return;
+        } catch {}
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        shareBtn.textContent = 'Link copied';
+        setTimeout(() => { shareBtn.textContent = 'Copy link'; }, 1800);
+      } catch {}
+    });
+  }
+</script>
+<style>
+  .subject-2027-note {
+    margin: 0 0 1.25rem;
+    padding: 1rem 1.2rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-accent);
+    border-radius: var(--radius-md);
+  }
+  .subject-2027-note strong {
+    display: block;
+    color: var(--color-primary-dark);
+    font-size: 0.92rem;
+    margin-bottom: 0.25rem;
+  }
+  .subject-2027-note p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+  .subject-2027-note a {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .uni-course-hits { margin: .5rem 0 .8rem; padding-left: 1.1rem; font-size: .92rem; }
+  .uni-course-hits small { color: var(--color-text-muted); }
+</style>

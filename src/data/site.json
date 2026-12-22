@@ -1,0 +1,56 @@
+{
+  "siteName": "SSF PU Academic Hub",
+  "shortName": "SSF PU Academic Hub",
+  "tagline": "Student-run exam preparation and admission hub from SSF Pondicherry University — starting with CUET PG 2027.",
+  "queryEndpoint": "https://script.google.com/macros/s/AKfycbzfrIC_LR_6Gj7ZMeSfbX3Q1NClUhdT0AWT2RmIty0yfYzw_B_n5lHTo7Oe927553GHfQ/exec",
+  "contactEmail": "ssfpondicherryuniversity@gmail.com",
+  "organization": "Sunni Students Federation (SSF) — Pondicherry University Unit",
+  "footerDisclaimer": "Student-run resource by SSF Pondicherry University. Verify examination information with the National Testing Agency.",
+  "communityLinks": {
+    "whatsappChannel": {
+      "label": "SSF PU WhatsApp Channel",
+      "url": "https://whatsapp.com/channel/0029VaaPaB7JkK73So8Ubn20"
+    },
+    "cuetPgHelpdesk": {
+      "label": "CUET PG WhatsApp Helpdesk",
+      "url": "https://chat.whatsapp.com/BQ3K1TLbo9YHS3jDBBe28s?s=cl&p=a&iam=2"
+    },
+    "wefiGroup": {
+      "label": "WEFI PU 7th Group",
+      "url": "https://chat.whatsapp.com/EaTsMr2ajI10vjDji6YJkA?s=cl&p=a&iam=2"
+    },
+    "researchForumGroup": {
+      "label": "WEFI Research Forum — Group 2",
+      "url": "https://chat.whatsapp.com/DZcnOC5eIPo44702wCUuwb?s=cl&p=a&iam=2"
+    }
+  },
+  "socialLinks": [
+    {
+      "platform": "Instagram",
+      "handle": "@ssfpondicherryuniversity",
+      "url": "https://www.instagram.com/ssfpondicherryuniversity",
+      "description": "Campus updates, admission posters, and CUET alerts."
+    },
+    {
+      "platform": "X (Twitter)",
+      "handle": "@ssfpuofficial",
+      "url": "https://x.com/ssfpuofficial",
+      "description": "Official announcements, threads, and student updates."
+    },
+    {
+      "platform": "Telegram",
+      "handle": "@ssfpondi",
+      "url": "https://t.me/ssfpondi",
+      "description": "Direct notices, PDFs, and study resource broadcasts."
+    }
+  ],
+  "navPrimary": [
+    { "label": "Home", "href": "/" },
+    { "label": "How to Apply", "href": "/cuet/registration-2027" },
+    { "label": "CUET PG", "href": "/cuet-pg" },
+    { "label": "Universities", "href": "/cuet/universities" },
+    { "label": "Resources", "href": "/cuet/resources" },
+    { "label": "Updates", "href": "/cuet/updates" },
+    { "label": "About", "href": "/about" }
+  ]
+}

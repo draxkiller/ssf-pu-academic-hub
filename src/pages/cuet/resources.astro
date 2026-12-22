@@ -1,0 +1,68 @@
+---
+import CuetShell from '../../components/CuetShell.astro';
+import documents from '../../data/nta-pg-documents.json';
+import { subjectReading } from '../../data/subject-reading';
+
+const subjectCount = Object.keys(subjectReading).length;
+const totalReadingLinks = Object.values(subjectReading).reduce((sum, items) => sum + items.length, 0);
+---
+<CuetShell title="Preparation resources" lead="Official NTA documents and free government open-access learning portals for CUET PG.">
+  <div class="cuet-grid cuet-grid--2">
+    <article class="cuet-card featured">
+      <span class="cuet-tag">Official NTA · 2027</span>
+      <h2>2027 Information Bulletin</h2>
+      <p>Check the official 2027 registration dates (21 Dec 2026 – 11 Jan 2027), fees, exam pattern (+4 / −1), 109 paper codes, and 271 exam cities.</p>
+      <div class="cuet-actions">
+        <a href={documents.bulletin2027} target="_blank" rel="noopener noreferrer">Open 2027 bulletin PDF ↗</a>
+        <a href="/cuet/registration-2027">2027 Registration Guide →</a>
+      </div>
+    </article>
+    <article class="cuet-card featured">
+      <span class="cuet-tag">All {subjectCount} Paper Codes</span>
+      <h2>Subject-wise free reading</h2>
+      <p>Direct IGNOU eGyanKosh ZIPs, e-PG Pathshala subject indexes, NPTEL/SWAYAM courses, MIT OCW, and OpenStax textbooks ({totalReadingLinks} curated links) are organized inside each subject page.</p>
+      <div class="cuet-actions">
+        <a href="/cuet-pg">Browse all {subjectCount} subjects →</a>
+        <a href="/search">Search by paper code →</a>
+      </div>
+    </article>
+  </div>
+
+  <h2 class="cuet-section-title">Free government &amp; open-access portals</h2>
+  <div class="cuet-grid cuet-grid--2">
+    <article class="cuet-card">
+      <span class="cuet-tag">IIT Kanpur · MoE</span>
+      <h3>SATHEE CUET PG</h3>
+      <p>Free video lectures, practice modules, and exam guidance for CUET PG on IIT Kanpur’s SATHEE platform.</p>
+      <div class="cuet-actions">
+        <a href="https://sathee.iitk.ac.in/exams/cuet/pg/courses" target="_blank" rel="noopener noreferrer">Explore SATHEE PG ↗</a>
+      </div>
+    </article>
+    <article class="cuet-card">
+      <span class="cuet-tag">INFLIBNET · UGC</span>
+      <h3>e-PG Pathshala</h3>
+      <p>Postgraduate e-text modules and self-learning content across 70+ disciplines curated by Indian university faculty.</p>
+      <div class="cuet-actions">
+        <a href="https://epgp.inflibnet.ac.in/" target="_blank" rel="noopener noreferrer">Visit e-PG Pathshala ↗</a>
+      </div>
+    </article>
+    <article class="cuet-card">
+      <span class="cuet-tag">MoE · Free Courses</span>
+      <h3>SWAYAM</h3>
+      <p>Free online courses by Indian universities, IITs, and IIMs. Optional proctored certificate exams may have fees.</p>
+      <div class="cuet-actions">
+        <a href="https://swayam.gov.in/" target="_blank" rel="noopener noreferrer">Visit SWAYAM ↗</a>
+      </div>
+    </article>
+    <article class="cuet-card">
+      <span class="cuet-tag">IIT Kharagpur</span>
+      <h3>National Digital Library of India (NDLI)</h3>
+      <p>Search textbooks, lecture notes, theses, and reference materials across Indian academic repositories.</p>
+      <div class="cuet-actions">
+        <a href="https://www.ndl.iitkgp.ac.in/" target="_blank" rel="noopener noreferrer">Visit NDLI ↗</a>
+      </div>
+    </article>
+  </div>
+
+  <p class="cuet-muted">Sources: National Testing Agency, Ministry of Education, INFLIBNET, and IGNOU eGyanKosh.</p>
+</CuetShell>

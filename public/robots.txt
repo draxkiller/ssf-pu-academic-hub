@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+# Add your production sitemap URL after setting SITE_URL at build time:
+# Sitemap: https://your-domain.example/sitemap.xml

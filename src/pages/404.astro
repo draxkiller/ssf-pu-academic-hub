@@ -1,0 +1,19 @@
+---
+import CuetShell from '../components/CuetShell.astro';
+---
+<CuetShell title="Page not found" lead="The page you opened does not exist or may have moved." noindex={true}>
+  <article class="cuet-card">
+    <h2>Find what you need</h2>
+    <p>Search for a CUET PG subject, paper code, or university below.</p>
+    <form class="hero-search" action="/search" method="get">
+      <input name="q" type="search" placeholder="Search a subject, university or paper code" aria-label="Search SSF PU Academic Hub" />
+      <button>Search</button>
+    </form>
+    <div class="cuet-actions">
+      <a href="/cuet-pg">CUET PG hub →</a>
+      <a href="/admissions/cuet-pg/papers">Previous year papers →</a>
+      <a href="/cuet/universities">Featured universities →</a>
+      <a href="/help">Student help →</a>
+    </div>
+  </article>
+</CuetShell>

@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Icon from '../../../components/Icon.astro';
+import subjects from '../../../data/cuet-pg-subjects.json';
+import links from '../../../data/cuet-pg-syllabuses.json';
+import documents from '../../../data/nta-pg-documents.json';
+import { subjectKeywords } from '../../../lib/subject-search';
+---
+<BaseLayout title="CUET PG Syllabus and Examination Pattern" description="Find direct NTA syllabus PDFs for selected CUET PG subjects.">
+  <div class="container syllabus-page">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'CUET PG', href: '/cuet-pg' }, { label: 'Syllabus' }]} />
+    <header>
+      <p class="eyebrow">CUET PG · Preparation</p>
+      <h1>Syllabus & examination pattern</h1>
+      <p>Choose your programme to open its official NTA syllabus PDF directly.</p>
+      <p class="muted">Source: National Testing Agency, Government of India</p>
+    </header>
+    <aside>
+      <strong>Examination pattern (CUET PG 2027)</strong>
+      <p>90 minutes per paper · 75 MCQs · 300 marks (+4 correct, −1 incorrect). Check the 2027 bulletin for full rules, including new COQP23 (LL.B.) and HUQP01 merged into HUQP09.</p>
+      <a href={documents.bulletin2027} target="_blank" rel="noopener noreferrer">2027 information bulletin PDF <Icon name="external" size={15} /></a>
+    </aside>
+    <label class="syllabus-search">Search subjects or paper codes
+      <input id="syllabus-search" type="search" placeholder="Library science, COQP23, COQP13, Malayalam or General Paper" />
+    </label>
+    <p id="syllabus-count" aria-live="polite"></p>
+    {Object.entries(subjects).map(([group, entries]) => (
+      <section class="syllabus-section">
+        <h2>{group}</h2>
+        <div class="syllabus-grid">
+          {Object.entries(entries).map(([name, code]) => {
+            const pdfHref = links[code as keyof typeof links];
+            return (
+              <a class="syllabus-card" data-search={name + ' ' + subjectKeywords(code)} href={pdfHref || documents.portal2027} target="_blank" rel="noopener noreferrer">
+                <span><strong>{name}</strong><small>{code} · {pdfHref ? 'Syllabus PDF' : 'NTA 2027 Portal'}</small></span>
+                <Icon name="external" size={18} />
+              </a>
+            );
+          })}
+        </div>
+      </section>
+    ))}
+    <div class="page-end-nav">
+      <a href="/cuet-pg">← CUET PG dashboard</a>
+      <a href="#main-content">↑ Back to top</a>
+    </div>
+  </div>
+</BaseLayout>
+<script>
+  import { searchScore } from '../../../lib/search-match';
+  const input = document.getElementById('syllabus-search') as HTMLInputElement;
+  function filter() {
+    let count = 0;
+    document.querySelectorAll<HTMLElement>('.syllabus-section').forEach(section => {
+      let visible = 0;
+      section.querySelectorAll<HTMLElement>('.syllabus-card').forEach(card => {
+        card.hidden = searchScore(input.value, card.dataset.search!) < 0;
+        if (!card.hidden) visible++;
+      });
+      section.hidden = !visible;
+      count += visible;
+    });
+    document.getElementById('syllabus-count')!.textContent = count ? `Showing ${count} syllabuses` : 'No matching subjects. Try another name or code.';
+  }
+  input.addEventListener('input', filter);
+  filter();
+</script>
+<style>
+  [hidden] { display: none !important; }
+  .syllabus-search { display: grid; gap: .4rem; margin-top: 1.5rem; font-weight: 600; font-size: .9rem; color: var(--color-primary-dark); max-width: 40rem; }
+  .syllabus-search input { width: 100%; min-height: 2.75rem; padding: .65rem .85rem; border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm); font: inherit; font-size: 1rem; background: var(--color-bg); color: var(--color-text); transition: border-color .15s ease, background .15s ease, box-shadow .15s ease; }
+  .syllabus-search input:focus { background: var(--color-surface); border-color: var(--color-accent); box-shadow: 0 0 0 3px rgba(32, 115, 187, 0.14); outline: none; }
+  .syllabus-page { padding-top: 2rem; padding-bottom: 4.5rem; }
+  header { margin: 0.75rem 0 2rem; padding-bottom: 1.4rem; border-bottom: 1px solid var(--color-border); max-width: 52rem; }
+  .eyebrow { color: var(--color-accent); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: .76rem; margin-bottom: .35rem; }
+  h1 { font-family: var(--font-serif); font-weight: 600; font-size: clamp(2rem, 4.6vw, 3.25rem); color: var(--color-primary-dark); line-height: 1.08; letter-spacing: -0.025em; margin: .3rem 0 .7rem; }
+  .muted, small { color: var(--color-text-muted); }
+  aside { padding: 1.15rem 1.35rem; background: var(--color-surface); border: 1px solid var(--color-border); border-left: 3px solid var(--color-accent); border-radius: var(--radius-md); }
+  aside strong { color: var(--color-primary-dark); }
+  aside p { margin: .35rem 0 .65rem; font-size: .94rem; color: var(--color-text-muted); }
+  aside a { display: inline-flex; align-items: center; gap: .3rem; font-weight: 600; font-size: .9rem; }
+  section { margin: 2.25rem 0; }
+  h2 { font-family: var(--font-serif); font-weight: 600; color: var(--color-primary-dark); font-size: 1.45rem; }
+  .syllabus-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; }
+  .syllabus-card { display: flex; justify-content: space-between; align-items: center; gap: .6rem; padding: 1rem 1.15rem; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-primary-dark); text-decoration: none; transition: border-color .16s ease, box-shadow .16s ease; }
+  .syllabus-card:hover { border-color: var(--color-primary); box-shadow: var(--shadow-sm); }
+  .syllabus-card small { display: block; margin-top: .25rem; font-family: var(--font-mono); font-size: .74rem; font-weight: 600; color: var(--color-accent); letter-spacing: .03em; }
+  .page-end-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--color-border); font-size: .9rem; font-weight: 600; }
+  .page-end-nav a { text-decoration: none; }
+  .page-end-nav a:hover { text-decoration: underline; }
+  @media (max-width: 800px) { .syllabus-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 500px) { .syllabus-grid { grid-template-columns: 1fr; } }
+</style>

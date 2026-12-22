@@ -1,0 +1,1970 @@
+[
+  {
+    "id": "fdg7qh1837javb3ea0zt4iwd",
+    "year": 2026,
+    "shift": "2",
+    "title": "Anthropology 29th March 2026 - Shift 2",
+    "code": "HUQP02",
+    "subject": "Anthropology",
+    "programs": [
+      "Anthropology"
+    ],
+    "groups": [
+      "M.A."
+    ],
+    "keySessions": [
+      {
+        "date": "07.03.2026",
+        "shift": "1"
+      },
+      {
+        "date": "29.03.2026",
+        "shift": "2"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260706151905_ca02ca5d2c.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/20260424704055858.pdf"
+  },
+  {
+    "id": "kfec7wq26n56mm7p9dn2ai6h",
+    "year": 2026,
+    "shift": "3",
+    "title": "COQP08-Commerce - Shift 3",
+    "code": "COQP08",
+    "subject": "M.Com.",
+    "programs": [
+      "M.Com."
+    ],
+    "groups": [
+      "Professional"
+    ],
+    "keySessions": [
+      {
+        "date": "11.03.2026",
+        "shift": "3"
+      },
+      {
+        "date": "30.03.2026",
+        "shift": "3"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260413183014_07f39e732b.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/202604241944698156.pdf"
+  },
+  {
+    "id": "ancic97qmfa9q1fsc1inl7bt",
+    "year": 2026,
+    "shift": "2",
+    "title": "COQP10-Economics - Shift 2",
+    "code": "COQP10",
+    "subject": "Economics",
+    "programs": [
+      "Economics"
+    ],
+    "groups": [
+      "M.A."
+    ],
+    "keySessions": [
+      {
+        "date": "12.03.2026",
+        "shift": "2"
+      },
+      {
+        "date": "30.03.2026",
+        "shift": "2"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260413183600_9e2dc9421f.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/20260424872547848.pdf"
+  },
+  {
+    "id": "xdb98ofz7x5okj3pqncywk05",
+    "year": 2026,
+    "shift": "2",
+    "title": "COQP12-General - Management - Shift 2",
+    "code": "COQP12",
+    "subject": "M.B.A.",
+    "programs": [
+      "M.B.A."
+    ],
+    "groups": [
+      "Professional"
+    ],
+    "keySessions": [
+      {
+        "date": "08.03.2026",
+        "shift": "2"
+      },
+      {
+        "date": "29.03.2026",
+        "shift": "3"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260413180314_5369023a0a.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/202604241663596608.pdf"
+  },
+  {
+    "id": "yy8fy551s4irtv8lzrro2xj9",
+    "year": 2026,
+    "shift": "1",
+    "title": "COQP13-Library and Information Science - Shift 1",
+    "code": "COQP13",
+    "subject": "M.Lib.I.Sc.",
+    "programs": [
+      "M.Lib.I.Sc."
+    ],
+    "groups": [
+      "Professional"
+    ],
+    "keySessions": [
+      {
+        "date": "13.03.2026",
+        "shift": "1"
+      },
+      {
+        "date": "29.03.2026",
+        "shift": "3"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260413184451_25f2ba523d.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/20260424207779840.pdf"
+  },
+  {
+    "id": "h941frwk6buxufkqvg89l5me",
+    "year": 2026,
+    "shift": "2",
+    "title": "COQP14-LLM - Shift 2",
+    "code": "COQP14",
+    "subject": "LL.M.",
+    "programs": [
+      "LL.M."
+    ],
+    "groups": [
+      "Professional"
+    ],
+    "keySessions": [
+      {
+        "date": "17.03.2026",
+        "shift": "2"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260413185558_14592e2120.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/20260424557149563.pdf"
+  },
+  {
+    "id": "amo23nwae03nccui5nj3by4k",
+    "year": 2026,
+    "shift": "1",
+    "title": "COQP15-M.Ed. Master in Education - Shift 1",
+    "code": "COQP15",
+    "subject": "M.Ed.",
+    "programs": [
+      "M.Ed."
+    ],
+    "groups": [
+      "Professional"
+    ],
+    "keySessions": [
+      {
+        "date": "27.03.2026",
+        "shift": "1"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260413225429_cd4ea746ca.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/20260424344506325.pdf"
+  },
+  {
+    "id": "jucyq8w998m7o8rhdulpbfxf",
+    "year": 2026,
+    "shift": "2",
+    "title": "COQP16-M.A. Education - Shift 2",
+    "code": "COQP16",
+    "subject": "Education",
+    "programs": [
+      "Education"
+    ],
+    "groups": [
+      "M.A."
+    ],
+    "keySessions": [
+      {
+        "date": "10.03.2026",
+        "shift": "2"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260413181321_d25cf452e4.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/20260424946453833.pdf"
+  },
+  {
+    "id": "v4f995be5xxtcjg4pto4su3r",
+    "year": 2026,
+    "shift": "3",
+    "title": "COQP17-Mass Communication and Journalism - Shift 3",
+    "code": "COQP17",
+    "subject": "Mass Communication / Journalism",
+    "programs": [
+      "Mass Communication / Journalism"
+    ],
+    "groups": [
+      "M.A."
+    ],
+    "keySessions": [
+      {
+        "date": "19.03.2026",
+        "shift": "3"
+      },
+      {
+        "date": "29.03.2026",
+        "shift": "3"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260413213800_3fa4921b1d.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/20260424143281694.pdf"
+  },
+  {
+    "id": "zodjrw39q8nuozwz0higdqka",
+    "year": 2026,
+    "shift": "2",
+    "title": "COQP18-Physical Education - Shift 2",
+    "code": "COQP18",
+    "subject": "M.P.Ed.",
+    "programs": [
+      "M.P.Ed."
+    ],
+    "groups": [
+      "Professional"
+    ],
+    "keySessions": [
+      {
+        "date": "27.03.2026",
+        "shift": "2"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260413230924_59ec58333f.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/202604241746991592.pdf"
+  },
+  {
+    "id": "lt76ajnc6xw64gwypsxin5hp",
+    "year": 2026,
+    "shift": "1",
+    "title": "COQP19-Public Health - Shift 1",
+    "code": "COQP19",
+    "subject": "Master of Public Health",
+    "programs": [
+      "Master of Public Health"
+    ],
+    "groups": [
+      "Professional"
+    ],
+    "keySessions": [
+      {
+        "date": "19.03.2026",
+        "shift": "1"
+      },
+      {
+        "date": "29.03.2026",
+        "shift": "3"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260413191108_394734e4ac.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/2026042472217491.pdf"
+  },
+  {
+    "id": "ppapgcth8un7wff3qeddg4if",
+    "year": 2026,
+    "shift": "2",
+    "title": "Chemistry 29th March - Shift 2",
+    "code": "SCQP08",
+    "subject": "Chemistry",
+    "programs": [
+      "Chemistry"
+    ],
+    "groups": [
+      "M.Sc."
+    ],
+    "keySessions": [
+      {
+        "date": "11.03.2026",
+        "shift": "3"
+      },
+      {
+        "date": "29.03.2026",
+        "shift": "2"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260601181549_c315c0e7e0.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/202604241932951856.pdf"
+  },
+  {
+    "id": "h1wwhn1hbzrqszpqytogc3dc",
+    "year": 2026,
+    "shift": "3",
+    "title": "Commerce 30th March - Shift 3",
+    "code": "COQP08",
+    "subject": "M.Com.",
+    "programs": [
+      "M.Com."
+    ],
+    "groups": [
+      "Professional"
+    ],
+    "keySessions": [
+      {
+        "date": "11.03.2026",
+        "shift": "3"
+      },
+      {
+        "date": "30.03.2026",
+        "shift": "3"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260601182357_f3854f03dd.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/202604241944698156.pdf"
+  },
+  {
+    "id": "t5tcm38kx4nfv9297wf66bo9",
+    "year": 2026,
+    "shift": "1",
+    "title": "Computer Science and Information Technology 29th March - Shift 1",
+    "code": "SCQP09",
+    "subject": "Computer Science / M.C.A.",
+    "programs": [
+      "Computer Science",
+      "M.C.A."
+    ],
+    "groups": [
+      "M.Sc.",
+      "Professional"
+    ],
+    "keySessions": [
+      {
+        "date": "11.03.2026",
+        "shift": "2"
+      },
+      {
+        "date": "29.03.2026",
+        "shift": "1"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260601181459_e69b2c76ae.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/202604241246163050.pdf"
+  },
+  {
+    "id": "orcwcop0e7mubq704xgj874m",
+    "year": 2026,
+    "shift": "2",
+    "title": "Economics 30th March - Shift 2",
+    "code": "COQP10",
+    "subject": "Economics",
+    "programs": [
+      "Economics"
+    ],
+    "groups": [
+      "M.A."
+    ],
+    "keySessions": [
+      {
+        "date": "12.03.2026",
+        "shift": "2"
+      },
+      {
+        "date": "30.03.2026",
+        "shift": "2"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260601182315_186df67239.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/20260424872547848.pdf"
+  },
+  {
+    "id": "ahe1jzjcsxfyr6egsgoxat9u",
+    "year": 2026,
+    "shift": "1",
+    "title": "English 29th March 2026 - Shift 1",
+    "code": "LAQP01",
+    "subject": "English",
+    "programs": [
+      "English"
+    ],
+    "groups": [
+      "M.A."
+    ],
+    "keySessions": [
+      {
+        "date": "12.03.2026",
+        "shift": "3"
+      },
+      {
+        "date": "29.03.2026",
+        "shift": "1"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260601181336_fd0ce83cbd.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/202604241204101174.pdf"
+  },
+  {
+    "id": "of1903a1jrie7d33an7gik7h",
+    "year": 2026,
+    "shift": "3",
+    "title": "General Management 29th March 2026 - Shift 3",
+    "code": "COQP12",
+    "subject": "M.B.A.",
+    "programs": [
+      "M.B.A."
+    ],
+    "groups": [
+      "Professional"
+    ],
+    "keySessions": [
+      {
+        "date": "08.03.2026",
+        "shift": "2"
+      },
+      {
+        "date": "29.03.2026",
+        "shift": "3"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260706151214_af7ff3753e.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/202604241663596608.pdf"
+  },
+  {
+    "id": "pvckce8z0gpajtqrmb3bpnfo",
+    "year": 2026,
+    "shift": "1",
+    "title": "HUQP02-Anthropology - Shift 1",
+    "code": "HUQP02",
+    "subject": "Anthropology",
+    "programs": [
+      "Anthropology"
+    ],
+    "groups": [
+      "M.A."
+    ],
+    "keySessions": [
+      {
+        "date": "07.03.2026",
+        "shift": "1"
+      },
+      {
+        "date": "29.03.2026",
+        "shift": "2"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260413175948_08d0e354d4.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/20260424704055858.pdf"
+  },
+  {
+    "id": "puthphj278vvn2an8scggurg",
+    "year": 2026,
+    "shift": "1",
+    "title": "HUQP08-Geography - Shift 1",
+    "code": "HUQP08",
+    "subject": "Geography",
+    "programs": [
+      "Geography"
+    ],
+    "groups": [
+      "M.A."
+    ],
+    "keySessions": [
+      {
+        "date": "16.03.2026",
+        "shift": "1"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260413184921_6070eeedc5.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/20260424261842787.pdf"
+  },
+  {
+    "id": "r5hv7quf4oldxaip10n4zhrj",
+    "year": 2026,
+    "shift": "2",
+    "title": "HUQP09-History - Shift 2",
+    "code": "HUQP09",
+    "subject": "History",
+    "programs": [
+      "History"
+    ],
+    "groups": [
+      "M.A."
+    ],
+    "keySessions": [
+      {
+        "date": "13.03.2026",
+        "shift": "2"
+      },
+      {
+        "date": "29.03.2026",
+        "shift": "3"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260413184537_793a82957a.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/20260424791453431.pdf"
+  },
+  {
+    "id": "cta1o3mij0ird9omwwd6zns5",
+    "year": 2026,
+    "shift": "3",
+    "title": "HUQP16-Philosophy - Shift 3",
+    "code": "HUQP16",
+    "subject": "Philosophy",
+    "programs": [
+      "Philosophy"
+    ],
+    "groups": [
+      "M.A."
+    ],
+    "keySessions": [
+      {
+        "date": "25.03.2026",
+        "shift": "3"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260413220537_91ff197a0a.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/20260424278674640.pdf"
+  },
+  {
+    "id": "r7f8vma38urffl3xsb4p2qdt",
+    "year": 2026,
+    "shift": "1",
+    "title": "HUQP18-Political Science - Shift 1",
+    "code": "HUQP18",
+    "subject": "Political Science",
+    "programs": [
+      "Political Science"
+    ],
+    "groups": [
+      "M.A."
+    ],
+    "keySessions": [
+      {
+        "date": "11.03.2026",
+        "shift": "1"
+      },
+      {
+        "date": "30.03.2026",
+        "shift": "1"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260413181623_94383549a3.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/202604241411594937.pdf"
+  },
+  {
+    "id": "w83oq6wq0b4cals749g9g329",
+    "year": 2026,
+    "shift": "3",
+    "title": "HUQP20-Psychology / Applied Psychology - Shift 3",
+    "code": "HUQP20",
+    "subject": "Psychology",
+    "programs": [
+      "Psychology"
+    ],
+    "groups": [
+      "M.A."
+    ],
+    "keySessions": [
+      {
+        "date": "16.03.2026",
+        "shift": "3"
+      },
+      {
+        "date": "29.03.2026",
+        "shift": "3"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260413185154_38a085148c.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/20260424584461779.pdf"
+  },
+  {
+    "id": "z4nfge9o3g4gzwdf1wz4tik2",
+    "year": 2026,
+    "shift": "1",
+    "title": "HUQP21-Social Work - Shift 1",
+    "code": "HUQP21",
+    "subject": "Social Work",
+    "programs": [
+      "Social Work"
+    ],
+    "groups": [
+      "M.A."
+    ],
+    "keySessions": [
+      {
+        "date": "25.03.2026",
+        "shift": "1"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260413215935_c7cad28c49.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/20260424444906616.pdf"
+  },
+  {
+    "id": "gzp8ly39hp4dbq144mzqt674",
+    "year": 2026,
+    "shift": "2",
+    "title": "HUQP22-Sociology - Shift 2",
+    "code": "HUQP22",
+    "subject": "Sociology",
+    "programs": [
+      "Sociology"
+    ],
+    "groups": [
+      "M.A."
+    ],
+    "keySessions": [
+      {
+        "date": "19.03.2026",
+        "shift": "2"
+      },
+      {
+        "date": "30.03.2026",
+        "shift": "1"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260413191310_45e9c0df36.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/20260424139918909.pdf"
+  },
+  {
+    "id": "iz3ygbf2mvrs5gf0slyrbn0e",
+    "year": 2026,
+    "shift": "3",
+    "title": "History 29th March - Shift 3",
+    "code": "HUQP09",
+    "subject": "History",
+    "programs": [
+      "History"
+    ],
+    "groups": [
+      "M.A."
+    ],
+    "keySessions": [
+      {
+        "date": "13.03.2026",
+        "shift": "2"
+      },
+      {
+        "date": "29.03.2026",
+        "shift": "3"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260601181856_9a099e8237.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/20260424791453431.pdf"
+  },
+  {
+    "id": "bcaoo7tvzh6wzfoxu9o9abim",
+    "year": 2026,
+    "shift": "3",
+    "title": "LAQP01-English - Shift 3",
+    "code": "LAQP01",
+    "subject": "English",
+    "programs": [
+      "English"
+    ],
+    "groups": [
+      "M.A."
+    ],
+    "keySessions": [
+      {
+        "date": "12.03.2026",
+        "shift": "3"
+      },
+      {
+        "date": "29.03.2026",
+        "shift": "1"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260413184034_db0ac955a0.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/202604241204101174.pdf"
+  },
+  {
+    "id": "w0aa4gnhkqryh6im72w8ggo9",
+    "year": 2026,
+    "shift": "3",
+    "title": "Library And Information Science 29th March - Shift 3",
+    "code": "COQP13",
+    "subject": "M.Lib.I.Sc.",
+    "programs": [
+      "M.Lib.I.Sc."
+    ],
+    "groups": [
+      "Professional"
+    ],
+    "keySessions": [
+      {
+        "date": "13.03.2026",
+        "shift": "1"
+      },
+      {
+        "date": "29.03.2026",
+        "shift": "3"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260601182115_a5af75fb6b.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/20260424207779840.pdf"
+  },
+  {
+    "id": "ts3dzttdf4vrj3tbacwz428p",
+    "year": 2026,
+    "shift": "2",
+    "title": "Life Science 29th March - Shift 2",
+    "code": "SCQP17",
+    "subject": "Life Sciences / Biotechnology",
+    "programs": [
+      "Life Sciences / Biotechnology"
+    ],
+    "groups": [
+      "M.Sc."
+    ],
+    "keySessions": [
+      {
+        "date": "13.03.2026",
+        "shift": "3"
+      },
+      {
+        "date": "29.03.2026",
+        "shift": "2"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260601181708_3c84503972.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/202604241430733643.pdf"
+  },
+  {
+    "id": "vi8khbc9lp3vrb9jlso4blez",
+    "year": 2026,
+    "shift": "2",
+    "title": "Life Science 29th March 2026 - Shift 2",
+    "code": "SCQP17",
+    "subject": "Life Sciences / Biotechnology",
+    "programs": [
+      "Life Sciences / Biotechnology"
+    ],
+    "groups": [
+      "M.Sc."
+    ],
+    "keySessions": [
+      {
+        "date": "13.03.2026",
+        "shift": "3"
+      },
+      {
+        "date": "29.03.2026",
+        "shift": "2"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260706152133_cb9f74885b.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/202604241430733643.pdf"
+  },
+  {
+    "id": "v0j9re69rm42l7ihcqz82u5n",
+    "year": 2026,
+    "shift": "3",
+    "title": "MPT and Master in Respiratory Theory MRT 29th March 2026 - Shift 3",
+    "code": "SCQP21",
+    "subject": "Master of Physiotherapy",
+    "programs": [
+      "Master of Physiotherapy"
+    ],
+    "groups": [
+      "Professional"
+    ],
+    "keySessions": [
+      {
+        "date": "11.03.2026",
+        "shift": "1"
+      },
+      {
+        "date": "29.03.2026",
+        "shift": "3"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260706151413_6d6186ea7f.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/20260424462314177.pdf"
+  },
+  {
+    "id": "dtokhziltmt8iwd8m99x3mra",
+    "year": 2026,
+    "shift": "3",
+    "title": "Mass Communication and Journalism 29th March 2026 - Shift 3",
+    "code": "COQP17",
+    "subject": "Mass Communication / Journalism",
+    "programs": [
+      "Mass Communication / Journalism"
+    ],
+    "groups": [
+      "M.A."
+    ],
+    "keySessions": [
+      {
+        "date": "19.03.2026",
+        "shift": "3"
+      },
+      {
+        "date": "29.03.2026",
+        "shift": "3"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260706151338_fc867f69c3.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/20260424143281694.pdf"
+  },
+  {
+    "id": "ld5kki6gnsyhe6t93tkjfoau",
+    "year": 2026,
+    "shift": "1",
+    "title": "Political Science 30th March - Shift 1",
+    "code": "HUQP18",
+    "subject": "Political Science",
+    "programs": [
+      "Political Science"
+    ],
+    "groups": [
+      "M.A."
+    ],
+    "keySessions": [
+      {
+        "date": "11.03.2026",
+        "shift": "1"
+      },
+      {
+        "date": "30.03.2026",
+        "shift": "1"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260601182223_63da3cef98.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/202604241411594937.pdf"
+  },
+  {
+    "id": "zxkh5r3dm368pyowq0gz239g",
+    "year": 2026,
+    "shift": "3",
+    "title": "Psychology 29th March 2026 - Shift 3",
+    "code": "HUQP22",
+    "subject": "Sociology",
+    "programs": [
+      "Sociology"
+    ],
+    "groups": [
+      "M.A."
+    ],
+    "keySessions": [
+      {
+        "date": "19.03.2026",
+        "shift": "2"
+      },
+      {
+        "date": "30.03.2026",
+        "shift": "1"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260706151657_f1b411a847.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/20260424139918909.pdf"
+  },
+  {
+    "id": "aenf9fomv6rb4w7apmdbp3e6",
+    "year": 2026,
+    "shift": "3",
+    "title": "Public Health 29th March 2026 - Shift 3",
+    "code": "COQP19",
+    "subject": "Master of Public Health",
+    "programs": [
+      "Master of Public Health"
+    ],
+    "groups": [
+      "Professional"
+    ],
+    "keySessions": [
+      {
+        "date": "19.03.2026",
+        "shift": "1"
+      },
+      {
+        "date": "29.03.2026",
+        "shift": "3"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260706151448_31694a5971.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/2026042472217491.pdf"
+  },
+  {
+    "id": "pjna46xsy81xilvgddldija5",
+    "year": 2026,
+    "shift": "3",
+    "title": "SCQP03-Microbiology/Applied Microbiology - Shift 3",
+    "code": "SCQP03",
+    "subject": "Microbiology",
+    "programs": [
+      "Microbiology"
+    ],
+    "groups": [
+      "M.Sc."
+    ],
+    "keySessions": [
+      {
+        "date": "17.03.2026",
+        "shift": "3"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260413185743_491303a1f5.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/202604241424573925.pdf"
+  },
+  {
+    "id": "jhsuv54dsjpran0ttrd1i017",
+    "year": 2026,
+    "shift": "3",
+    "title": "SCQP05-Biochemistry - Shift 3",
+    "code": "SCQP05",
+    "subject": "Biochemistry",
+    "programs": [
+      "Biochemistry"
+    ],
+    "groups": [
+      "M.Sc."
+    ],
+    "keySessions": [
+      {
+        "date": "25.03.2026",
+        "shift": "3"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260413220453_2de4ec5fb4.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/202604241990937994.pdf"
+  },
+  {
+    "id": "t3agml461hu202u0q069zss3",
+    "year": 2026,
+    "shift": "3",
+    "title": "SCQP07-Botany - Shift 3",
+    "code": "SCQP07",
+    "subject": "Botany",
+    "programs": [
+      "Botany"
+    ],
+    "groups": [
+      "M.Sc."
+    ],
+    "keySessions": [
+      {
+        "date": "18.03.2026",
+        "shift": "3"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260413190705_63c0dab654.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/202604241047629550.pdf"
+  },
+  {
+    "id": "ne96mxcynqvi18fle9p85ivu",
+    "year": 2026,
+    "shift": "3",
+    "title": "SCQP08-Chemistry - Shift 3",
+    "code": "SCQP08",
+    "subject": "Chemistry",
+    "programs": [
+      "Chemistry"
+    ],
+    "groups": [
+      "M.Sc."
+    ],
+    "keySessions": [
+      {
+        "date": "11.03.2026",
+        "shift": "3"
+      },
+      {
+        "date": "29.03.2026",
+        "shift": "2"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260413182943_8def4bdcfd.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/202604241932951856.pdf"
+  },
+  {
+    "id": "fz6bo4j9i6wmqigb0b30ovwt",
+    "year": 2026,
+    "shift": "2",
+    "title": "SCQP09-Computer Science / Information Technology /Artificial Intelligence - Shift 2",
+    "code": "SCQP09",
+    "subject": "Computer Science / M.C.A.",
+    "programs": [
+      "Computer Science",
+      "M.C.A."
+    ],
+    "groups": [
+      "M.Sc.",
+      "Professional"
+    ],
+    "keySessions": [
+      {
+        "date": "11.03.2026",
+        "shift": "2"
+      },
+      {
+        "date": "29.03.2026",
+        "shift": "1"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260413182710_405556a0db.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/202604241246163050.pdf"
+  },
+  {
+    "id": "j9vsugocya6l8mqc8ppp4c64",
+    "year": 2026,
+    "shift": "1",
+    "title": "SCQP11-Environmental Sciences/Studies - Shift 1",
+    "code": "SCQP11",
+    "subject": "Environmental Sciences",
+    "programs": [
+      "Environmental Sciences"
+    ],
+    "groups": [
+      "M.Sc."
+    ],
+    "keySessions": [
+      {
+        "date": "24.03.2026",
+        "shift": "1"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260413215256_237b3c2987.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/20260424690336620.pdf"
+  },
+  {
+    "id": "xodfimra1j93gdslbvca6184",
+    "year": 2026,
+    "shift": "1",
+    "title": "SCQP12-Food Science and Technology - Shift 1",
+    "code": "SCQP12",
+    "subject": "Food Science and Nutrition",
+    "programs": [
+      "Food Science and Nutrition"
+    ],
+    "groups": [
+      "M.Sc."
+    ],
+    "keySessions": [
+      {
+        "date": "18.03.2026",
+        "shift": "1"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260413190040_d3ee42ffcb.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/20260424747121305.pdf"
+  },
+  {
+    "id": "wpyh7y0iufsw7n6bsfhrlwdl",
+    "year": 2026,
+    "shift": "1",
+    "title": "SCQP14-Geology/ Applied Geology - Shift 1",
+    "code": "SCQP14",
+    "subject": "Geology",
+    "programs": [
+      "Geology"
+    ],
+    "groups": [
+      "M.Sc."
+    ],
+    "keySessions": [
+      {
+        "date": "19.03.2026",
+        "shift": "1"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260413191003_3b3105d38c.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/202604241334423088.pdf"
+  },
+  {
+    "id": "fa6qlwuh5l1ohkx8dh9mfc5v",
+    "year": 2026,
+    "shift": "3",
+    "title": "SCQP17-Life Science - Shift 3",
+    "code": "SCQP17",
+    "subject": "Life Sciences / Biotechnology",
+    "programs": [
+      "Life Sciences / Biotechnology"
+    ],
+    "groups": [
+      "M.Sc."
+    ],
+    "keySessions": [
+      {
+        "date": "13.03.2026",
+        "shift": "3"
+      },
+      {
+        "date": "29.03.2026",
+        "shift": "2"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260413184759_3db3b45030.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/202604241430733643.pdf"
+  },
+  {
+    "id": "a2m8yh2fih281glcztwgdcmo",
+    "year": 2026,
+    "shift": "2",
+    "title": "SCQP19-Mathematics; Applied Mathematics; Electronics - Shift 2",
+    "code": "SCQP19",
+    "subject": "Mathematics",
+    "programs": [
+      "Mathematics"
+    ],
+    "groups": [
+      "M.Sc."
+    ],
+    "keySessions": [
+      {
+        "date": "18.03.2026",
+        "shift": "2"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260413190557_37b7733afb.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/202604242035269984.pdf"
+  },
+  {
+    "id": "ayvfcncvjkm3kt80ejcnaozf",
+    "year": 2026,
+    "shift": "1",
+    "title": "SCQP21-MPT/Master in Respiratory Theory (MRT) - Shift 1",
+    "code": "SCQP21",
+    "subject": "Master of Physiotherapy",
+    "programs": [
+      "Master of Physiotherapy"
+    ],
+    "groups": [
+      "Professional"
+    ],
+    "keySessions": [
+      {
+        "date": "11.03.2026",
+        "shift": "1"
+      },
+      {
+        "date": "29.03.2026",
+        "shift": "3"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260413181715_133e010309.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/20260424462314177.pdf"
+  },
+  {
+    "id": "tkqzx3618oddvi4tsyivwv2p",
+    "year": 2026,
+    "shift": "3",
+    "title": "SCQP24-Physics - Shift 3",
+    "code": "SCQP24",
+    "subject": "Physics",
+    "programs": [
+      "Physics"
+    ],
+    "groups": [
+      "M.Sc."
+    ],
+    "keySessions": [
+      {
+        "date": "24.03.2026",
+        "shift": "3"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260413215517_c03f7b9b9d.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/202604241896218537.pdf"
+  },
+  {
+    "id": "vm2pg4t6ufszt763w3wdeenr",
+    "year": 2026,
+    "shift": "1",
+    "title": "SCQP27-Statistics - Shift 1",
+    "code": "SCQP27",
+    "subject": "Statistics",
+    "programs": [
+      "Statistics"
+    ],
+    "groups": [
+      "M.Sc."
+    ],
+    "keySessions": [
+      {
+        "date": "09.03.2026",
+        "shift": "1"
+      },
+      {
+        "date": "29.03.2026",
+        "shift": "3"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260413180533_d38d4848a5.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/2026042458860107.pdf"
+  },
+  {
+    "id": "wfi10tfk3dj4retr0tmsrbc8",
+    "year": 2026,
+    "shift": "2",
+    "title": "SCQP28-Zoology - Shift 2",
+    "code": "SCQP28",
+    "subject": "Zoology",
+    "programs": [
+      "Zoology"
+    ],
+    "groups": [
+      "M.Sc."
+    ],
+    "keySessions": [
+      {
+        "date": "16.03.2026",
+        "shift": "2"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260413185031_7f9b270632.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/202604241888333943.pdf"
+  },
+  {
+    "id": "td29vmsqwce9uum1pnohg2ub",
+    "year": 2026,
+    "shift": "3",
+    "title": "Statistics 29th March 2026 - Shift 3",
+    "code": "SCQP27",
+    "subject": "Statistics",
+    "programs": [
+      "Statistics"
+    ],
+    "groups": [
+      "M.Sc."
+    ],
+    "keySessions": [
+      {
+        "date": "09.03.2026",
+        "shift": "1"
+      },
+      {
+        "date": "29.03.2026",
+        "shift": "3"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20260706151522_c437c4b304.pdf",
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/2026042458860107.pdf"
+  },
+  {
+    "id": "qi1xmekdn8999n4hositjjb6",
+    "year": 2025,
+    "shift": "1",
+    "title": "7396766 Biochemistry 16th March 2025 Shift 1",
+    "code": "SCQP05",
+    "subject": "Biochemistry",
+    "programs": [
+      "Biochemistry"
+    ],
+    "groups": [
+      "M.Sc."
+    ],
+    "keySessions": [
+      {
+        "date": "16.03.2025",
+        "shift": "1"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20251027160818_117520b0_6259c75100.pdf",
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20250506192138.pdf#page=134"
+  },
+  {
+    "id": "afls1i1vh65d6vqqhh3qhcsw",
+    "year": 2025,
+    "shift": "3",
+    "title": "80487753 Geography 15 March 2025 Shift 3",
+    "code": "HUQP08",
+    "subject": "Geography",
+    "programs": [
+      "Geography"
+    ],
+    "groups": [
+      "M.A."
+    ],
+    "keySessions": [
+      {
+        "date": "15.03.2025",
+        "shift": "3"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20251027143223_e20004ef_d084958cc2.pdf",
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20250506192138.pdf#page=58"
+  },
+  {
+    "id": "y3rujhz5s7ika3osbzbpigls",
+    "year": 2025,
+    "shift": "3",
+    "title": "Anthropology 24th March 2025 Shift3",
+    "code": "HUQP02",
+    "subject": "Anthropology",
+    "programs": [
+      "Anthropology"
+    ],
+    "groups": [
+      "M.A."
+    ],
+    "keySessions": [
+      {
+        "date": "24.03.2025",
+        "shift": "3"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20250723143735_c62fef0652.pdf",
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20250506192138.pdf#page=52"
+  },
+  {
+    "id": "uvkwcaaju0ca2vcrtxon314f",
+    "year": 2025,
+    "shift": "2",
+    "title": "Applied Microbiology Or Microbiology 26th March 2025 Shift 2",
+    "code": "SCQP03",
+    "subject": "Microbiology",
+    "programs": [
+      "Microbiology"
+    ],
+    "groups": [
+      "M.Sc."
+    ],
+    "keySessions": [
+      {
+        "date": "26.03.2025",
+        "shift": "2"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20251027160818_6b7e3255_4c91ec361c.pdf",
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20250506192138.pdf#page=132"
+  },
+  {
+    "id": "g674fqlduu8kv1klfp20yemp",
+    "year": 2025,
+    "shift": "1",
+    "title": "Botany - Shift 1",
+    "code": "SCQP07",
+    "subject": "Botany",
+    "programs": [
+      "Botany"
+    ],
+    "groups": [
+      "M.Sc."
+    ],
+    "keySessions": [
+      {
+        "date": "13.03.2025",
+        "shift": "1"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20250723133748_59303e8c79.pdf",
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20250506192138.pdf#page=136"
+  },
+  {
+    "id": "lzhg0whbc9lyj28rchh2cudp",
+    "year": 2025,
+    "shift": "1",
+    "title": "COQP10 - Economics (Eng) - Shift 1",
+    "code": "COQP10",
+    "subject": "Economics",
+    "programs": [
+      "Economics"
+    ],
+    "groups": [
+      "M.A."
+    ],
+    "keySessions": [
+      {
+        "date": "28.03.2025",
+        "shift": "1"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20250703162827_989ccb030d.pdf",
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20250506192138.pdf#page=36"
+  },
+  {
+    "id": "a03vzf71w5s7wqzq1sc1oz15",
+    "year": 2025,
+    "shift": "1",
+    "title": "Chemistry - Shift 1",
+    "code": "SCQP08",
+    "subject": "Chemistry",
+    "programs": [
+      "Chemistry"
+    ],
+    "groups": [
+      "M.Sc."
+    ],
+    "keySessions": [
+      {
+        "date": "27.03.2025",
+        "shift": "1"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20250723134623_8411e0370a.pdf",
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20250506192138.pdf#page=137"
+  },
+  {
+    "id": "iv58byihz1wfcel15cyvtqrn",
+    "year": 2025,
+    "shift": "1",
+    "title": "Commerce 27th March 2025 Shift 1",
+    "code": "COQP08",
+    "subject": "M.Com.",
+    "programs": [
+      "M.Com."
+    ],
+    "groups": [
+      "Professional"
+    ],
+    "keySessions": [
+      {
+        "date": "27.03.2025",
+        "shift": "1"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20250728145710_57da9071c6.pdf",
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20250506192138.pdf#page=34"
+  },
+  {
+    "id": "jkhjrrh5u63pwfjrjpnv3gwv",
+    "year": 2025,
+    "shift": "2",
+    "title": "Computer Science - Shift 2",
+    "code": "SCQP09",
+    "subject": "Computer Science / M.C.A.",
+    "programs": [
+      "Computer Science",
+      "M.C.A."
+    ],
+    "groups": [
+      "M.Sc.",
+      "Professional"
+    ],
+    "keySessions": [
+      {
+        "date": "27.03.2025",
+        "shift": "2"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20250723135018_9c9ec36b8e.pdf",
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20250506192138.pdf#page=138"
+  },
+  {
+    "id": "qo3po0y2epond484e499rnsj",
+    "year": 2025,
+    "shift": "3",
+    "title": "ENGLISH - Shift 3",
+    "code": "LAQP01",
+    "subject": "English",
+    "programs": [
+      "English"
+    ],
+    "groups": [
+      "M.A."
+    ],
+    "keySessions": [
+      {
+        "date": "26.03.2025",
+        "shift": "3"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20250723144202_34740b179e.pdf",
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20250506192138.pdf#page=77"
+  },
+  {
+    "id": "y83zt8ajo9srtnmajinnx9of",
+    "year": 2025,
+    "shift": "2",
+    "title": "Environmental Sciences 21st March 2025 Shift 2",
+    "code": "SCQP11",
+    "subject": "Environmental Sciences",
+    "programs": [
+      "Environmental Sciences"
+    ],
+    "groups": [
+      "M.Sc."
+    ],
+    "keySessions": [
+      {
+        "date": "21.03.2025",
+        "shift": "2"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20251027143241_1d72495f_5598dfe6ae.pdf",
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20250506192138.pdf#page=140"
+  },
+  {
+    "id": "dviwi90u1qwl7k3mg62wqyel",
+    "year": 2025,
+    "shift": "1",
+    "title": "Food Science and Technology - Shift 1",
+    "code": "SCQP12",
+    "subject": "Food Science and Nutrition",
+    "programs": [
+      "Food Science and Nutrition"
+    ],
+    "groups": [
+      "M.Sc."
+    ],
+    "keySessions": [
+      {
+        "date": "19.03.2025",
+        "shift": "1"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20250719144516_b67295b01b.pdf",
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20250506192138.pdf#page=141"
+  },
+  {
+    "id": "bgdnu3e8ypov9fr9uxbxr7fe",
+    "year": 2025,
+    "shift": "3",
+    "title": "General Management - Shift 3",
+    "code": "COQP12",
+    "subject": "M.B.A.",
+    "programs": [
+      "M.B.A."
+    ],
+    "groups": [
+      "Professional"
+    ],
+    "keySessions": [
+      {
+        "date": "25.03.2025",
+        "shift": "3"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20250719144613_776ecced3d.pdf",
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20250506192138.pdf#page=39"
+  },
+  {
+    "id": "fozb2v1ma0x7cso9an5itg0b",
+    "year": 2025,
+    "shift": "3",
+    "title": "Geology Earth Sciences 19th March 2025 Shift3",
+    "code": "SCQP14",
+    "subject": "Geology",
+    "programs": [
+      "Geology"
+    ],
+    "groups": [
+      "M.Sc."
+    ],
+    "keySessions": [
+      {
+        "date": "19.03.2025",
+        "shift": "3"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20251027143244_0bf9f769_b37a30a339.pdf",
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20250506192138.pdf#page=143"
+  },
+  {
+    "id": "rtipd4yz9wefqlcrx7jwupb0",
+    "year": 2025,
+    "shift": "2",
+    "title": "History 28th March 2025 Shift2",
+    "code": "HUQP09",
+    "subject": "History",
+    "programs": [
+      "History"
+    ],
+    "groups": [
+      "M.A."
+    ],
+    "keySessions": [
+      {
+        "date": "28.03.2025",
+        "shift": "2"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20251027143249_13f3d052_96a1a0a521.pdf",
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20250506192138.pdf#page=59"
+  },
+  {
+    "id": "e1n2aw8hrrhdhljdujcs812p",
+    "year": 2025,
+    "shift": "2",
+    "title": "LLM 26th March 2025 Shift 2",
+    "code": "COQP14",
+    "subject": "LL.M.",
+    "programs": [
+      "LL.M."
+    ],
+    "groups": [
+      "Professional"
+    ],
+    "keySessions": [
+      {
+        "date": "26.03.2025",
+        "shift": "2"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20250728145952_b8a5245f0d.pdf",
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20250506192138.pdf#page=42"
+  },
+  {
+    "id": "j5b34rzeuxn8aw6hdimvm9mt",
+    "year": 2025,
+    "shift": "1",
+    "title": "Library And Information Science 24th March 2025 Shift 1 (2)",
+    "code": "COQP13",
+    "subject": "M.Lib.I.Sc.",
+    "programs": [
+      "M.Lib.I.Sc."
+    ],
+    "groups": [
+      "Professional"
+    ],
+    "keySessions": [
+      {
+        "date": "24.03.2025",
+        "shift": "1"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20250731124826_c636caf944.pdf",
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20250506192138.pdf#page=41"
+  },
+  {
+    "id": "wmui6c2zz3ux4uee42vn91s7",
+    "year": 2025,
+    "shift": "3",
+    "title": "Life Science - Shift 3",
+    "code": "SCQP17",
+    "subject": "Life Sciences / Biotechnology",
+    "programs": [
+      "Life Sciences / Biotechnology"
+    ],
+    "groups": [
+      "M.Sc."
+    ],
+    "keySessions": [
+      {
+        "date": "27.03.2025",
+        "shift": "3"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20250723133614_0a45957f70.pdf",
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20250506192138.pdf#page=146"
+  },
+  {
+    "id": "g5gbp3roeiwknnv6cvyuy7ka",
+    "year": 2025,
+    "shift": "1",
+    "title": "M A Education 21th March 2025 Shift 1",
+    "code": "COQP16",
+    "subject": "Education",
+    "programs": [
+      "Education"
+    ],
+    "groups": [
+      "M.A."
+    ],
+    "keySessions": [
+      {
+        "date": "21.03.2025",
+        "shift": "1"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20251027160818_cb2a8708_2431c09dd4.pdf",
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20250506192138.pdf#page=44"
+  },
+  {
+    "id": "y3l3wx1dbwp1yibgfkzen29t",
+    "year": 2025,
+    "shift": "3",
+    "title": "M Ed 23th March 2025 Shift 3",
+    "code": "COQP15",
+    "subject": "M.Ed.",
+    "programs": [
+      "M.Ed."
+    ],
+    "groups": [
+      "Professional"
+    ],
+    "keySessions": [
+      {
+        "date": "23.03.2025",
+        "shift": "3"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20251027160818_c054bb8a_918b8e3c1a.pdf",
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20250506192138.pdf#page=43"
+  },
+  {
+    "id": "ur3bxo7qhvni9j05e3bszeyc",
+    "year": 2025,
+    "shift": "2",
+    "title": "MPT 1st April 2025 Shift 2",
+    "code": "SCQP21",
+    "subject": "Master of Physiotherapy",
+    "programs": [
+      "Master of Physiotherapy"
+    ],
+    "groups": [
+      "Professional"
+    ],
+    "keySessions": [
+      {
+        "date": "01.04.2025",
+        "shift": "2"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20250723135242_36926e5673.pdf",
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20250506192138.pdf#page=150"
+  },
+  {
+    "id": "m105fke6aytvmdxboq4kfopn",
+    "year": 2025,
+    "shift": "2",
+    "title": "Mass Communication and Journalism 29th March 2025 Shift 2",
+    "code": "COQP17",
+    "subject": "Mass Communication / Journalism",
+    "programs": [
+      "Mass Communication / Journalism"
+    ],
+    "groups": [
+      "M.A."
+    ],
+    "keySessions": [
+      {
+        "date": "29.03.2025",
+        "shift": "2"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20250723145100_3293671e9c.pdf",
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20250506192138.pdf#page=45"
+  },
+  {
+    "id": "gmztcpl4ux8wm01apnocfldh",
+    "year": 2025,
+    "shift": "2",
+    "title": "Mathamatics - Shift 2",
+    "code": "SCQP19",
+    "subject": "Mathematics",
+    "programs": [
+      "Mathematics"
+    ],
+    "groups": [
+      "M.Sc."
+    ],
+    "keySessions": [
+      {
+        "date": "13.03.2025",
+        "shift": "2"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20250718163932_a846f77e63.pdf",
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20250506192138.pdf#page=148"
+  },
+  {
+    "id": "iama51hggodycx4auhwly0js",
+    "year": 2025,
+    "shift": "2",
+    "title": "Physical Edication 18th March 2025 Shift2",
+    "code": "COQP18",
+    "subject": "M.P.Ed.",
+    "programs": [
+      "M.P.Ed."
+    ],
+    "groups": [
+      "Professional"
+    ],
+    "keySessions": [
+      {
+        "date": "18.03.2025",
+        "shift": "2"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20251027143302_21dac82d_90c956e1db.pdf",
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20250506192138.pdf#page=46"
+  },
+  {
+    "id": "otmmy1u33gs4gjpq3levu36h",
+    "year": 2025,
+    "shift": "1",
+    "title": "Physics 30th March 2025 Shift1",
+    "code": "SCQP24",
+    "subject": "Physics",
+    "programs": [
+      "Physics"
+    ],
+    "groups": [
+      "M.Sc."
+    ],
+    "keySessions": [
+      {
+        "date": "30.03.2025",
+        "shift": "1"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20250731125154_5474a37f35.pdf",
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20250506192138.pdf#page=153"
+  },
+  {
+    "id": "c0vefyolxhpzecylooxtodh6",
+    "year": 2025,
+    "shift": "1",
+    "title": "Political Science - Shift 1",
+    "code": "HUQP18",
+    "subject": "Political Science",
+    "programs": [
+      "Political Science"
+    ],
+    "groups": [
+      "M.A."
+    ],
+    "keySessions": [
+      {
+        "date": "25.03.2025",
+        "shift": "1"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20250718164816_f4932056af.pdf",
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20250506192138.pdf#page=68"
+  },
+  {
+    "id": "ucw33nj8tkej03rglgcduo25",
+    "year": 2025,
+    "shift": "3",
+    "title": "Psychology 30th March 2025 Shift3",
+    "code": "HUQP20",
+    "subject": "Psychology",
+    "programs": [
+      "Psychology"
+    ],
+    "groups": [
+      "M.A."
+    ],
+    "keySessions": [
+      {
+        "date": "30.03.2025",
+        "shift": "3"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20250731125121_0e6c933194.pdf",
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20250506192138.pdf#page=70"
+  },
+  {
+    "id": "f5kz7buh1lej24hg9l9rlyqx",
+    "year": 2025,
+    "shift": "3",
+    "title": "Public Health 19th March 2025 Shift3",
+    "code": "COQP19",
+    "subject": "Master of Public Health",
+    "programs": [
+      "Master of Public Health"
+    ],
+    "groups": [
+      "Professional"
+    ],
+    "keySessions": [
+      {
+        "date": "19.03.2025",
+        "shift": "3"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20250723135935_4646da15e4.pdf",
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20250506192138.pdf#page=47"
+  },
+  {
+    "id": "eo9l1iugv593g1xgwsbo7k21",
+    "year": 2025,
+    "shift": "2",
+    "title": "Social Work 22nd March 2025 Shift2",
+    "code": "HUQP21",
+    "subject": "Social Work",
+    "programs": [
+      "Social Work"
+    ],
+    "groups": [
+      "M.A."
+    ],
+    "keySessions": [
+      {
+        "date": "22.03.2025",
+        "shift": "2"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20251027143304_cf7fcb3f_8af1743985.pdf",
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20250506192138.pdf#page=71"
+  },
+  {
+    "id": "a6pkm2455tqvkle1p2dnk4e0",
+    "year": 2025,
+    "shift": "3",
+    "title": "Sociology 29th March 2025 Shift 3 International Incomplete",
+    "code": "HUQP22",
+    "subject": "Sociology",
+    "programs": [
+      "Sociology"
+    ],
+    "groups": [
+      "M.A."
+    ],
+    "keySessions": [
+      {
+        "date": "29.03.2025",
+        "shift": "3"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20251027143305_e21f9012_c146967c63.pdf",
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20250506192138.pdf#page=72"
+  },
+  {
+    "id": "lps6idtug3z9x7ocm2w0ir7h",
+    "year": 2025,
+    "shift": "1",
+    "title": "Statistics - Shift 1",
+    "code": "SCQP27",
+    "subject": "Statistics",
+    "programs": [
+      "Statistics"
+    ],
+    "groups": [
+      "M.Sc."
+    ],
+    "keySessions": [
+      {
+        "date": "13.03.2025",
+        "shift": "1"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20250718164924_2c13126534.pdf",
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20250506192138.pdf#page=156"
+  },
+  {
+    "id": "uq3qdk3tzt9idolio9x51nc0",
+    "year": 2025,
+    "shift": "3",
+    "title": "Zoology - Shift 3",
+    "code": "SCQP28",
+    "subject": "Zoology",
+    "programs": [
+      "Zoology"
+    ],
+    "groups": [
+      "M.Sc."
+    ],
+    "keySessions": [
+      {
+        "date": "28.03.2025",
+        "shift": "3"
+      }
+    ],
+    "paperUrl": "https://examination.nta.gov.in/cms/uploads/Paper_20250718163732_d6030d6290.pdf",
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20250506192138.pdf#page=157"
+  },
+  {
+    "id": "2025-key-HUQP16",
+    "year": 2025,
+    "code": "HUQP16",
+    "subject": "Philosophy",
+    "title": "PHILOSOPHY",
+    "shift": "3",
+    "programs": [
+      "Philosophy"
+    ],
+    "groups": [
+      "M.A."
+    ],
+    "keySessions": [
+      {
+        "date": "18.03.2025",
+        "shift": "3"
+      }
+    ],
+    "paperUrl": null,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20250506192138.pdf#page=66"
+  }
+]

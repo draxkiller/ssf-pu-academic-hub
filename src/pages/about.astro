@@ -1,0 +1,484 @@
+---
+import CuetShell from '../components/CuetShell.astro';
+import siteData from '../data/site.json';
+
+const { whatsappChannel, cuetPgHelpdesk, wefiGroup, researchForumGroup } = siteData.communityLinks;
+
+const focusAreas = [
+  {
+    tag: 'Admissions',
+    title: 'Student helpdesks & guidance',
+    body: 'Supporting prospective students and parents with entrance exam updates, application doubts, counselling procedures, and settling into campus life at Pondicherry University.',
+  },
+  {
+    tag: 'Academics',
+    title: 'Mentorship & free resources',
+    body: 'Organising peer-led study circles, academic talks, and open-access resource initiatives — including SSF PU Academic Hub — so reliable guidance stays free for everyone.',
+  },
+  {
+    tag: 'Campus Life',
+    title: 'Literature, ethics & solidarity',
+    body: 'Building a thoughtful, constructive student community through discussions, literary platforms like Sahityotsav, welfare outreach, and moral leadership.',
+  },
+];
+
+const channels = [
+  {
+    key: 'whatsapp',
+    platform: 'WhatsApp Channel · 7,500+',
+    label: 'SSF PU Channel',
+    detail: 'Announcements, campus updates, admission alerts, and programmes.',
+    url: whatsappChannel.url,
+    featured: true,
+    cta: 'Follow channel',
+  },
+  {
+    key: 'whatsapp-group',
+    platform: 'WhatsApp Group',
+    label: 'CUET PG Helpdesk',
+    detail: 'Active student helpdesk group for aspirants and admission queries.',
+    url: cuetPgHelpdesk.url,
+    featured: false,
+    cta: 'Join group',
+  },
+  {
+    key: 'whatsapp-group',
+    platform: 'WhatsApp Group · 7 Groups',
+    label: wefiGroup.label,
+    detail: 'Wisdom Education Foundation of India circles supporting reading, study guidance, and outreach.',
+    url: wefiGroup.url,
+    featured: false,
+    cta: 'Join group',
+  },
+  {
+    key: 'whatsapp-group',
+    platform: 'WhatsApp Group · 2 Groups',
+    label: researchForumGroup.label,
+    detail: 'Dedicated postgraduate and scholar forum for research discussions and mentorship.',
+    url: researchForumGroup.url,
+    featured: false,
+    cta: 'Join group',
+  },
+  ...siteData.socialLinks.map(s => {
+    const isX = s.platform === 'X (Twitter)';
+    const key = isX ? 'x' : s.platform.toLowerCase();
+    return {
+      key,
+      platform: isX ? 'X' : s.platform,
+      label: s.handle,
+      detail: s.description,
+      url: s.url,
+      featured: false,
+      cta: `Follow on ${isX ? 'X' : s.platform}`,
+    };
+  }),
+  {
+    key: 'email',
+    platform: 'Email',
+    label: siteData.contactEmail,
+    detail: 'Direct contact for queries, collaborations, or feedback.',
+    url: `mailto:${siteData.contactEmail}`,
+    featured: false,
+    cta: 'Send email',
+    internal: true,
+  },
+];
+---
+<CuetShell
+  title="About us"
+  lead="Sunni Students Federation (SSF) — Pondicherry University Unit."
+  hideFooterCommunity={true}
+>
+  <figure class="about-banner">
+    <img
+      src="/ssf-pu-banner.jpg"
+      alt="SSF Pondicherry University — A Campus Unit of SSF India banner showing the SSF logo and illustrated Pondicherry University main gate"
+      width="1600"
+      height="533"
+      loading="eager"
+      decoding="async"
+    />
+  </figure>
+
+  <section class="about-intro">
+    <div class="about-copy">
+      <p class="cuet-tag">SSF India Campus Unit</p>
+      <h2><span class="ssf-wordmark">SSF</span> Pondicherry University</h2>
+      <p>
+        The <strong>Sunni Students Federation (<span class="ssf-wordmark">SSF</span>)</strong> is a national student
+        organisation in India founded on <strong>29 April 1973</strong> in Malappuram, Kerala. Functioning under the
+        guidance of the <strong>Grand Mufti of India</strong>, Sheikh Abubakr Ahmad (Kanthapuram A. P. Aboobacker
+        Musliyar), <span class="ssf-wordmark">SSF</span> nurtures education, moral responsibility, literary culture,
+        and constructive student leadership across the country.
+      </p>
+      <p>
+        Operating under the <strong><span class="ssf-wordmark">SSF</span> India Campus Unit</strong>, the
+        <strong>Pondicherry University Unit</strong> serves students and incoming aspirants at the Kalapet campus —
+        running admission helpdesks, academic forums, reading circles, and peer-support initiatives aimed at building a
+        welcoming, principled campus community.
+      </p>
+      <div class="about-actions">
+        <a class="wa-btn wa-btn--primary" href={whatsappChannel.url} target="_blank" rel="noopener noreferrer">
+          Follow WhatsApp Channel <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span>
+        </a>
+        <a class="wa-btn wa-btn--outline" href={`mailto:${siteData.contactEmail}`}>Email the Unit</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cuet-section" aria-labelledby="focus-title">
+    <h2 id="focus-title" class="cuet-section-title">What we do on campus</h2>
+    <div class="about-section-lead">
+      <p>
+        Supporting prospective students and the university community through admission assistance, academic guidance,
+        examination updates, and student-support initiatives.
+      </p>
+      <p>
+        Our digital outreach network includes a WhatsApp Channel with <strong>7,500+ followers</strong>,
+        <strong>9 WEFI groups</strong>, and <strong>5 public community groups</strong>, enabling us to share timely
+        information, address student queries, and maintain an active connection with the campus community.
+      </p>
+    </div>
+    <div class="about-pillars">
+      {focusAreas.map(item => (
+        <article class="cuet-card about-pillar">
+          <span class="cuet-tag">{item.tag}</span>
+          <h3>{item.title}</h3>
+          <p>{item.body}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="cuet-section" aria-labelledby="channels-title">
+    <h2 id="channels-title" class="cuet-section-title">Connect with <span class="ssf-wordmark">SSF</span> PU</h2>
+    <div class="about-channels">
+      {channels.map(ch => (
+        <a
+          class={`about-channel about-channel--${ch.key} ${ch.featured ? 'is-featured' : ''}`}
+          href={ch.url}
+          target={ch.internal ? undefined : '_blank'}
+          rel={ch.internal ? undefined : 'noopener noreferrer'}
+        >
+          <div class="about-channel__head">
+            <span class={`about-channel__icon about-channel__icon--${ch.key}`} aria-hidden="true">
+              {(ch.key === 'whatsapp' || ch.key === 'whatsapp-group') && (
+                <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                  <path d="M12.04 2a9.9 9.9 0 0 0-8.46 15.05L2 22l5.12-1.52A9.9 9.9 0 1 0 12.04 2zm0 18.08a8.18 8.18 0 0 1-4.17-1.14l-.3-.18-3.04.9.92-2.96-.2-.31a8.18 8.18 0 1 1 6.79 3.69zm4.49-6.13c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.78.96-.14.17-.28.19-.53.06a6.7 6.7 0 0 1-1.97-1.22 7.4 7.4 0 0 1-1.36-1.7c-.14-.24-.02-.38.1-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.31 2.74 2.74 0 0 0-.86 2.04c0 1.2.88 2.37 1 2.53.12.17 1.72 2.63 4.17 3.69.58.25 1.04.4 1.39.51.58.19 1.12.16 1.54.1.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.47-.29z" />
+                </svg>
+              )}
+              {ch.key === 'instagram' && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none" />
+                </svg>
+              )}
+              {ch.key === 'x' && (
+                <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
+              )}
+              {ch.key === 'telegram' && (
+                <svg viewBox="0 0 24 24" fill="currentColor" width="19" height="19">
+                  <path d="M21.9 4.6a1.1 1.1 0 0 0-1.5-.9L2.6 10.6a1 1 0 0 0 .1 1.9l4.5 1.4 1.7 5.4a.8.8 0 0 0 1.4.3l2.5-2.5 4.7 3.4a1.1 1.1 0 0 0 1.7-.6l2.7-15.3zM8.9 13.5l8.8-5.5-6.9 6.6-.3 3-1.6-4.1z" />
+                </svg>
+              )}
+              {ch.key === 'email' && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="m3 7 9 6 9-6" />
+                </svg>
+              )}
+            </span>
+            <div class="about-channel__meta">
+              <span class="about-channel__platform">{ch.platform}</span>
+              <h3>{ch.label}</h3>
+            </div>
+            <span class="about-channel__arrow" aria-hidden="true">{ch.internal ? '→' : '↗'}</span>
+          </div>
+          <p>{ch.detail}</p>
+          <span class="about-channel__cta">{ch.cta}</span>
+          {!ch.internal && <span class="sr-only"> (opens in new tab)</span>}
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="cuet-section" aria-labelledby="hub-note-title">
+    <div class="about-note">
+      <h2 id="hub-note-title">About this website</h2>
+      <p>
+        <strong><span class="ssf-wordmark">SSF</span> PU Academic Hub</strong> is a student-run public initiative of the
+        Pondicherry University unit to keep official exam notices, admission resources, and helpdesk links easy to find.
+        It is not an official website of NTA or Pondicherry University. Need help or want to report a correction?
+        <a href="/ask">Send a question</a> or write to <a href={`mailto:${siteData.contactEmail}`}>{siteData.contactEmail}</a>.
+      </p>
+    </div>
+  </section>
+</CuetShell>
+
+<style>
+  .about-banner {
+    margin: 0 0 2.25rem;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--color-border-strong);
+    background: #03260f;
+  }
+  .about-banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1600 / 533;
+    object-fit: cover;
+  }
+
+  .about-intro {
+    max-width: 68ch;
+  }
+  .about-copy h2 {
+    margin-top: 0.45rem;
+    margin-bottom: 0.8rem;
+  }
+  .about-copy p {
+    color: var(--color-text-muted);
+    max-width: 66ch;
+    line-height: 1.65;
+  }
+  .about-copy p strong {
+    color: var(--color-primary-dark);
+  }
+  .about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.35rem;
+  }
+
+  .about-section-lead {
+    max-width: 62ch;
+    margin: -0.35rem 0 1.25rem;
+    color: var(--color-text-muted);
+    line-height: 1.65;
+  }
+  .about-section-lead p {
+    margin: 0 0 0.65rem;
+  }
+  .about-section-lead p:last-child {
+    margin-bottom: 0;
+  }
+  .about-section-lead strong {
+    color: var(--color-primary-dark);
+  }
+
+  .about-pillars {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.95rem;
+  }
+  .about-pillar h3 {
+    margin: 0.5rem 0 0.35rem;
+    font-size: 1.08rem;
+    color: var(--color-primary-dark);
+  }
+  .about-pillar p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    line-height: 1.55;
+  }
+
+  .about-channels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+  .about-channel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 1.05rem 1.1rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+  .about-channel.is-featured {
+    border-color: rgba(29, 143, 82, 0.45);
+    background: linear-gradient(180deg, rgba(30, 158, 90, 0.06), var(--color-surface) 60%);
+  }
+  .about-channel:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(13, 54, 36, 0.08);
+    border-color: var(--color-primary);
+  }
+  .about-channel--whatsapp:hover,
+  .about-channel--whatsapp-group:hover {
+    border-color: #1d8f52;
+  }
+  .about-channel--instagram:hover {
+    border-color: #c13584;
+  }
+  .about-channel--x:hover {
+    border-color: #27272a;
+  }
+  .about-channel--telegram:hover {
+    border-color: #229ed9;
+  }
+  .about-channel__head {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.72rem;
+  }
+  .about-channel__icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .about-channel__icon--whatsapp,
+  .about-channel__icon--whatsapp-group {
+    background: #1d8f52;
+  }
+  .about-channel__icon--instagram {
+    background: linear-gradient(135deg, #f58529, #dd2a7b 55%, #8134af);
+  }
+  .about-channel__icon--x {
+    background: #18181b;
+  }
+  .about-channel__icon--telegram {
+    background: #229ed9;
+  }
+  .about-channel__icon--email {
+    background: var(--color-primary);
+  }
+  .about-channel__meta {
+    min-width: 0;
+  }
+  .about-channel__platform {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    line-height: 1.2;
+  }
+  .about-channel h3 {
+    margin: 0.1rem 0 0;
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+    overflow-wrap: anywhere;
+    line-height: 1.25;
+  }
+  .about-channel__arrow {
+    font-size: 1.05rem;
+    color: var(--color-text-muted);
+    transition: transform 0.16s ease, color 0.16s ease;
+  }
+  .about-channel:hover .about-channel__arrow {
+    color: var(--color-primary-dark);
+    transform: translate(2px, -2px);
+  }
+  .about-channel p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+    flex: 1;
+  }
+  .about-channel__cta {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--color-border);
+  }
+  .about-channel--whatsapp .about-channel__cta,
+  .about-channel--whatsapp-group .about-channel__cta {
+    color: #167342;
+  }
+  .about-channel--instagram .about-channel__cta {
+    color: #b0286d;
+  }
+  .about-channel--x .about-channel__cta {
+    color: #27272a;
+  }
+  .about-channel--telegram .about-channel__cta {
+    color: #147cb0;
+  }
+
+  .about-note {
+    max-width: 52rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--color-border-strong);
+  }
+  .about-note h2 {
+    margin: 0 0 0.45rem;
+    font-size: 1.05rem;
+    color: var(--color-primary-dark);
+  }
+  .about-note p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+  }
+  .about-note a {
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+
+  @media (max-width: 900px) {
+    .about-pillars {
+      grid-template-columns: 1fr;
+    }
+    .about-channels {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 850px) {
+    .about-intro {
+      grid-template-columns: 1fr;
+    }
+    .ssf-facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.25rem 1.25rem;
+      padding-bottom: 0.75rem;
+    }
+    .ssf-facts__head {
+      grid-column: 1 / -1;
+      margin-bottom: 0.1rem;
+    }
+    .ssf-facts__row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.2rem;
+      padding: 0.65rem 0;
+    }
+    .ssf-facts__label {
+      text-align: left;
+      font-size: 0.8rem;
+    }
+  }
+  @media (max-width: 640px) {
+    .about-groups,
+    .about-channels {
+      grid-template-columns: 1fr;
+    }
+    .about-actions .wa-btn {
+      flex: 1 1 auto;
+      justify-content: center;
+    }
+  }
+</style>
