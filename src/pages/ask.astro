@@ -170,7 +170,7 @@ const queryEndpoint = siteData.queryEndpoint || '';
           if (data && data.ok === false) throw new Error(data.error || 'Request failed');
           form.reset();
           successTitle.textContent = 'Question sent!';
-          successBody.textContent = 'Thank you. Our SSF PU student volunteers received your query and will reach out on ' + contact + '.';
+          successBody.textContent = 'Thank you. Our SSF PU student volunteers received your query and will reach out using the contact details you provided.';
           successBox.hidden = false;
           successBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         } catch (err) {
