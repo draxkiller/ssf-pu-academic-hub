@@ -97,5 +97,11 @@ const isActive = (href: string) => {
         closeMenu();
       }
     });
+
+    document.addEventListener('focusin', (event) => {
+      if (nav.classList.contains('is-open') && header && event.target instanceof Node && !header.contains(event.target)) {
+        closeMenu();
+      }
+    });
   }
 </script>

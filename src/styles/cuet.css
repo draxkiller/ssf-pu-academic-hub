@@ -50,8 +50,10 @@
   display: block;
   width: 100%;
   height: auto;
+  max-height: clamp(140px, 19vw, 230px);
   aspect-ratio: 1600 / 533;
   object-fit: cover;
+  object-position: center;
 }
 
 /* Balanced 2-Column Editorial Hero */

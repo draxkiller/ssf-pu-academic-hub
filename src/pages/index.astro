@@ -57,7 +57,7 @@ const popularSubjects = [
           <span id="reg-countdown" class="hero-status__count" aria-live="polite" hidden></span>
         </div>
         <h1>CUET (PG) 2027 Desk</h1>
-        <p class="home-hero__lead">Access study materials, previous year question papers, university information and academic support - all in one place</p>
+        <p class="home-hero__lead">Access study materials, previous year question papers, university information and academic support — all in one place.</p>
 
         <div class="hero-search-wrap">
           <form class="home-search" action="/search" method="get" autocomplete="off">
@@ -65,6 +65,8 @@ const popularSubjects = [
               id="home-live-search"
               name="q"
               type="search"
+              role="combobox"
+              aria-expanded="false"
               placeholder="Search subject, paper code or university"
               aria-label="Search subjects, universities or paper codes"
               aria-autocomplete="list"
@@ -258,9 +260,33 @@ const popularSubjects = [
     type Entry = { title: string; category: string; summary: string; href: string; keywords: string };
     const entries: Entry[] = JSON.parse(dataNode.textContent);
 
+    let activeIndex = -1;
+
+    const getHits = () => Array.from(resultsBox.querySelectorAll<HTMLAnchorElement>('.hero-search-hit'));
+
+    const setActive = (idx: number) => {
+      const hits = getHits();
+      if (!hits.length) {
+        activeIndex = -1;
+        return;
+      }
+      activeIndex = (idx + hits.length) % hits.length;
+      hits.forEach((el, i) => {
+        const selected = i === activeIndex;
+        el.classList.toggle('is-active', selected);
+        el.setAttribute('aria-selected', String(selected));
+      });
+      if (hits[activeIndex].id) {
+        searchInput.setAttribute('aria-activedescendant', hits[activeIndex].id);
+      }
+    };
+
     const hideResults = () => {
+      activeIndex = -1;
       resultsBox.hidden = true;
       resultsBox.innerHTML = '';
+      searchInput.setAttribute('aria-expanded', 'false');
+      searchInput.removeAttribute('aria-activedescendant');
     };
 
     const render = () => {
@@ -279,18 +305,24 @@ const popularSubjects = [
         .sort((a, b) => b.score - a.score)
         .slice(0, 6);
 
+      activeIndex = -1;
+      searchInput.removeAttribute('aria-activedescendant');
+
       if (!matches.length) {
         resultsBox.innerHTML = '<div class="hero-search-empty">No instant match — tap Search for full results.</div>';
         resultsBox.hidden = false;
+        searchInput.setAttribute('aria-expanded', 'true');
         return;
       }
 
       resultsBox.innerHTML = '';
-      matches.forEach(({ item }) => {
+      matches.forEach(({ item }, i) => {
         const a = document.createElement('a');
+        a.id = `home-search-opt-${i}`;
         a.className = 'hero-search-hit';
         a.href = item.href;
         a.setAttribute('role', 'option');
+        a.setAttribute('aria-selected', 'false');
 
         const title = document.createElement('strong');
         title.textContent = item.title;
@@ -301,6 +333,7 @@ const popularSubjects = [
         resultsBox.appendChild(a);
       });
       resultsBox.hidden = false;
+      searchInput.setAttribute('aria-expanded', 'true');
     };
 
     searchInput.addEventListener('input', render);
@@ -311,7 +344,23 @@ const popularSubjects = [
       }
     });
     searchInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') hideResults();
+      if (e.key === 'Escape') {
+        hideResults();
+        return;
+      }
+      if (resultsBox.hidden) return;
+      const hits = getHits();
+      if (!hits.length) return;
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        setActive(activeIndex + 1);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        setActive(activeIndex <= 0 ? hits.length - 1 : activeIndex - 1);
+      } else if (e.key === 'Enter' && activeIndex >= 0) {
+        e.preventDefault();
+        window.location.href = hits[activeIndex].href;
+      }
     });
   }
 </script>
@@ -346,6 +395,7 @@ const popularSubjects = [
 
   .hero-status__count {
     font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
     font-size: 0.75rem;
     font-weight: 700;
     color: var(--color-accent);
@@ -418,8 +468,8 @@ const popularSubjects = [
   }
 
   .home-hero__actions .wa-btn {
-    min-height: 42px;
-    padding: 0.55rem 0.95rem;
+    min-height: 44px;
+    padding: 0.55rem 1rem;
     font-size: 0.88rem;
   }
 
@@ -450,7 +500,8 @@ const popularSubjects = [
     border-bottom: 0;
   }
 
-  :global(.hero-search-hit:hover) {
+  :global(.hero-search-hit:hover),
+  :global(.hero-search-hit.is-active) {
     background: var(--color-primary-soft);
   }
 
