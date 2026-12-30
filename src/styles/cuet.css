@@ -1,5 +1,5 @@
 /*
- * Editorial layout, cards, hairline lists, and hero components — SSF CUET Desk
+ * Editorial layout, cards, hairline lists, and hero components — SSF PU Academic Hub
  */
 
 .cuet-shell {
@@ -181,16 +181,58 @@
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  padding: 1.35rem 1.4rem;
+  padding: 1.4rem 1.45rem;
   color: var(--color-text);
   text-decoration: none;
   min-width: 0;
-  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+  box-shadow: 0 1px 2px rgba(13, 54, 36, 0.04);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, transform 0.18s ease;
 }
 
 a.cuet-card:hover {
   border-color: var(--color-primary);
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 10px 26px rgba(13, 54, 36, 0.09);
+  transform: translateY(-2px);
+}
+
+.cuet-card .cuet-actions {
+  margin-top: auto;
+  margin-bottom: 0;
+  padding-top: 0.45rem;
+}
+
+.contribute-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  background: linear-gradient(135deg, var(--color-primary-soft) 0%, var(--color-surface) 62%);
+  border-color: var(--color-primary-border);
+}
+
+.contribute-card p {
+  margin-bottom: 0;
+  max-width: 56ch;
+}
+
+.contribute-card .cuet-actions {
+  margin: 0;
+  padding-top: 0;
+  flex-shrink: 0;
+}
+
+@media (max-width: 720px) {
+  .contribute-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.cuet-card:hover {
+    transform: none;
+  }
 }
 
 .cuet-card.featured {

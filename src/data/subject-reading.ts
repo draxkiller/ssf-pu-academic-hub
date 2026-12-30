@@ -52,18 +52,18 @@ export const subjectReading: Record<string, ReadingLink[]> = {
   ],
   COQP11: [
     {
-      title: 'Constitutional Law (CEC / University of Kashmir)',
-      source: 'SWAYAM (CEC)',
+      title: 'SATHEE CUET PG — Free Courses, Mocks & Daily Practice',
+      source: 'IIT Kanpur (MoE)',
       format: 'Direct Course',
-      url: 'https://onlinecourses.swayam2.ac.in/cec24_lw17/preview',
-      note: 'Core LL.B. course on Indian Constitutional Law.'
+      url: 'https://sathee.iitk.ac.in/exams/cuet/pg',
+      note: 'Free government portal with 28 CUET PG courses, 72 mock tests, and daily practice problems for General Paper prep.'
     },
     {
-      title: 'Law of Torts (CEC / University of Kashmir)',
-      source: 'SWAYAM (CEC)',
+      title: 'SWAYAM — Quantitative Aptitude, English & Reasoning',
+      source: 'SWAYAM (MoE)',
       format: 'Direct Course',
-      url: 'https://onlinecourses.swayam2.ac.in/cec22_lw08/preview',
-      note: '6-week foundational legal studies course for LL.B. aspirants.'
+      url: 'https://swayam.gov.in/',
+      note: 'Free courses covering English comprehension, logical reasoning, basic maths, and general awareness.'
     }
   ],
   COQP12: [

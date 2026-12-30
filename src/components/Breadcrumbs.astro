@@ -10,6 +10,23 @@ interface Props {
 
 const { items } = Astro.props;
 const trail = items.filter((item, idx) => !(idx === 0 && (item.href === '/' || item.label.toLowerCase() === 'home')));
+
+const baseUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : undefined;
+const breadcrumbJsonLd = baseUrl
+  ? JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+        ...trail.map((item, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 2,
+          name: item.label,
+          ...(item.href ? { item: `${baseUrl}${item.href}` } : idx === trail.length - 1 ? { item: `${baseUrl}${Astro.url.pathname}` } : {})
+        }))
+      ]
+    })
+  : undefined;
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -30,3 +47,4 @@ const trail = items.filter((item, idx) => !(idx === 0 && (item.href === '/' || i
     })}
   </ol>
 </nav>
+{breadcrumbJsonLd && <script type="application/ld+json" set:html={breadcrumbJsonLd} />}
